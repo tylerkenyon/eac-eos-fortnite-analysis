@@ -1,0 +1,29 @@
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info] Log file open, 2026-11-18 16:41:18Z.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info] Loaded the following settings .json file: 'A:\Fortnite\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\Settings.json'
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info] Provided settings:
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - ProcessTitle: Fortnite.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - ExecutablePath: FortniteClient-Win64-Shipping.exe.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - ProductId: prod-fn.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - SandboxId: fn.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - DeploymentId: 62a9473a2dca46b29ccf17577fcf42d7.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - RequestedSplashScreen: EasyAntiCheat/SplashScreen.png.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - WaitForGameProcessExit: true.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - HideGUI: false.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - HideBootstrapper: false.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info] User locale: 'en_GB'.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info] Localization file loaded, using 'en_us'.
+[16:41:18:929] [Windows] [EAC Bootstrapper] [Info] Embedded resources successfully loaded.
+[16:41:18:931] [Windows] [EAC Bootstrapper] [Info] Will use the icon extracted from the game executable.
+[16:41:18:943] [Windows] [EAC Bootstrapper] [Info] System name: 'win64'.
+[16:41:18:943] [Windows] [EAC Bootstrapper] [Info] Loader initializing with bootstrapper version 2.0.0, architecture: x86-64.
+[16:41:18:945] [Windows] [EAC Bootstrapper] [Info] Loader component initialized.
+[16:41:18:947] [Windows] [EAC Bootstrapper] [Info] Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64
+[16:41:19:488] [Windows] [EAC Bootstrapper] [Info] Connect result: No error (0) Response Code: 200 Destination IP: 18.244.179.51
+[16:41:22:214] [Windows] [EAC Bootstrapper] [Info] Launcher finished with: 301, 'Easy Anti-Cheat successfully loaded in-game'.
+[16:41:22:214] [Windows] [EAC Bootstrapper] [Info] Successfully initialized the Easy Anti-Cheat module, waiting for game window to become visible.
+[16:41:22:214] [Windows] [EAC Bootstrapper] [Info] Unlocking the launch lock, allowing next game to launch to take place.
+[16:41:29:354] [Windows] [EAC Bootstrapper] [Info] The game window has become visible, the bootstrapper will leave the visible state.
+[16:41:29:362] [Windows] [EAC Bootstrapper] [Info] Downloaded 32524216 bytes in 552 ms (57539.73 KB/s).
+[16:41:29:362] [Windows] [EAC Bootstrapper] [Info] Time spent waiting for the game window to become visible: 7139 ms.
+[16:41:29:362] [Windows] [EAC Bootstrapper] [Info] Waiting for game process to exit, will return exit code upon termination.
+[17:04:48:705] [Windows] [EAC Bootstrapper] [Info] Terminating with: 0.

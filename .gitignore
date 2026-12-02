@@ -1,0 +1,21 @@
+# Ignored large/proprietary binaries & unpacked dumps (keep repo clean & within GitHub limits)
+samples/**/*.sys
+samples/**/*.exe
+samples/**/*.exe.bak
+samples/**/*.dll
+samples/**/*.eac
+samples/**/*.bin
+*.decrypted.bin
+*.unpacked.dll
+
+# External third-party tools (tracked via docs/references instead of vendored 250MB+ binaries/clones)
+Tools/
+
+# Python / IDE / OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

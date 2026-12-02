@@ -1,0 +1,65 @@
+[EAC Setup] [3824] [16:56:31:930] [Info] Process started, running as admin: true.
+[EAC Setup] [3824] [16:56:31:930] [Info] Started with 'install prod-fn'.
+[EAC Setup] [3824] [16:56:31:932] [Info] Argument handling done, requested action: 1.
+[EAC Setup] [3824] [16:56:31:940] [Info] Operation 1 completed successfully.
+[EAC Setup] [7512] [06:27:09:663] [Info] Process started, running as admin: false.
+[EAC Setup] [7512] [06:27:09:663] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [7512] [06:27:09:669] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [2540] [06:27:12:658] [Info] Process started, running as admin: true.
+[EAC Setup] [2540] [06:27:12:658] [Info] Started with 'install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [2540] [06:27:12:658] [Info] Argument handling done, requested action: 1.
+[EAC Setup] [2540] [06:27:12:669] [Info] Operation 1 completed successfully.
+[EAC Setup] [7512] [06:27:12:671] [Info] Operation 6 completed successfully.
+[EAC Setup] [3200] [08:14:12:313] [Info] Process started, running as admin: false.
+[EAC Setup] [3200] [08:14:12:313] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [3200] [08:14:12:320] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [3200] [08:14:12:328] [Info] Operation 6 completed successfully.
+[EAC Setup] [4340] [12:44:22:986] [Info] Process started, running as admin: false.
+[EAC Setup] [4340] [12:44:22:986] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [4340] [12:44:22:993] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [4340] [12:44:23:001] [Info] Operation 6 completed successfully.
+[EAC Setup] [5652] [18:26:41:903] [Info] Process started, running as admin: false.
+[EAC Setup] [5652] [18:26:41:904] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [5652] [18:26:41:914] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [5652] [18:26:41:927] [Info] Operation 6 completed successfully.
+[EAC Setup] [14344] [19:16:22:066] [Info] Process started, running as admin: false.
+[EAC Setup] [14344] [19:16:22:066] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [14344] [19:16:22:075] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [14344] [19:16:22:085] [Info] Operation 6 completed successfully.
+[EAC Setup] [11096] [19:18:36:236] [Info] Process started, running as admin: false.
+[EAC Setup] [11096] [19:18:36:236] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [11096] [19:18:36:238] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [11096] [19:18:36:240] [Info] Operation 6 completed successfully.
+[EAC Setup] [1308] [18:16:47:624] [Info] Process started, running as admin: false.
+[EAC Setup] [1308] [18:16:47:624] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [1308] [18:16:47:627] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [1308] [18:16:47:631] [Info] Operation 6 completed successfully.
+[EAC Setup] [22176] [13:03:11:353] [Info] Process started, running as admin: true.
+[EAC Setup] [22176] [13:03:11:353] [Info] Started with 'install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [22176] [13:03:11:353] [Info] Argument handling done, requested action: 1.
+[EAC Setup] [22176] [13:03:11:400] [Info] ProductId already marked as installed, no action needed.
+[EAC Setup] [22176] [13:03:11:403] [Info] Operation 1 completed successfully.
+[EAC Setup] [11152] [13:03:47:814] [Info] Process started, running as admin: false.
+[EAC Setup] [11152] [13:03:47:814] [Info] Started with 'verify-and-install b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [11152] [13:03:47:817] [Info] Argument handling done, requested action: 6.
+[EAC Setup] [11152] [13:03:47:819] [Info] Operation 6 completed successfully.
+[EAC Setup] [7188] [16:46:54:453] [Info] Process started, running as admin: true.
+[EAC Setup] [7188] [16:46:54:453] [Info] Started with 'uninstall b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [7188] [16:46:54:453] [Info] Argument handling done, requested action: 2.
+[EAC Setup] [7188] [16:46:54:522] [Info] Operation 2 completed successfully.
+[EAC Setup] [14504] [12:08:53:969] [Info] Process started, running as admin: true.
+[EAC Setup] [14504] [12:08:53:970] [Info] Started with 'uninstall 5dcd88f4e2094a698ebffa43438edc33'.
+[EAC Setup] [14504] [12:08:53:971] [Info] Argument handling done, requested action: 2.
+[EAC Setup] [14504] [12:08:53:990] [Err!] Failed to delete the directory 'C:\Users\Tyler\AppData\Roaming\EasyAntiCheat\5dcd88f4e2094a698ebffa43438edc33' with: 2.
+[EAC Setup] [14504] [12:08:53:990] [Info] ProductId already not installed, no action needed.
+[EAC Setup] [14504] [12:08:53:990] [Info] Operation 2 completed successfully.
+[EAC Setup] [4572] [12:09:05:728] [Info] Process started, running as admin: true.
+[EAC Setup] [4572] [12:09:05:728] [Info] Started with 'uninstall b5adc328432e4883a396eba3d9c05133'.
+[EAC Setup] [4572] [12:09:05:728] [Info] Argument handling done, requested action: 2.
+[EAC Setup] [4572] [12:09:05:736] [Err!] Failed to delete the directory 'C:\Users\Tyler\AppData\Roaming\EasyAntiCheat\b5adc328432e4883a396eba3d9c05133' with: 2.
+[EAC Setup] [4572] [12:09:05:736] [Info] ProductId already not installed, no action needed.
+[EAC Setup] [4572] [12:09:05:736] [Info] Operation 2 completed successfully.
+[EAC Setup] [19836] [18:16:47:365] [Info] Process started, running as admin: true.
+[EAC Setup] [19836] [18:16:47:365] [Info] Started with 'install 5dcd88f4e2094a698ebffa43438edc33'.
+[EAC Setup] [19836] [18:16:47:366] [Info] Argument handling done, requested action: 1.
+[EAC Setup] [19836] [18:16:47:375] [Info] Operation 1 completed successfully.
