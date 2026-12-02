@@ -1,116 +1,125 @@
-# 01. Boot Sequence, Service Architecture, and IPC Pipeline
+# 01 — Boot, Process Staging, IPC & `easyanticheat_x64.eac` Unpacking
 
-> **Scope:** End-to-end startup flow of Fortnite + Easy Anti-Cheat (EOS edition), from launcher invocation through service/driver initialization, `easyanticheat_x64.eac` decryption, and shared-memory/event IPC.
+## 1. Boot & Process Staging Architecture
 
----
-
-## 1. Component Inventory & Trust Chain
-
-| Component | Path in `T:\EAC Reversal\` | Arch | Role |
-| :--- | :--- | :--- | :--- |
-| **Game Bootstrapper** | [FortniteBootstrapper.exe](file:///T:/EAC%20Reversal/02_Game_Launchers_and_SDK/FortniteBootstrapper.exe) | x64 | Initial Epic Launcher / bootstrapper entry; reads [FortniteBootstrapper.ini](file:///T:/EAC%20Reversal/02_Game_Launchers_and_SDK/FortniteBootstrapper.ini). |
-| **Protected Launcher** | [FortniteLauncher.exe](file:///T:/EAC%20Reversal/02_Game_Launchers_and_SDK/FortniteLauncher.exe) | x64 | Launches `FortniteClient-Win64-Shipping_EAC_EOS.exe` under EAC protection. |
-| **EAC-Protected Game** | [FortniteClient-Win64-Shipping_EAC_EOS.exe](file:///T:/EAC%20Reversal/02_Game_Launchers_and_SDK/FortniteClient-Win64-Shipping_EAC_EOS.exe) | x64 | EAC-wrapped game stub that initializes the EOS Anti-Cheat client. |
-| **EOS SDK** | [EOSSDK-Win64-Shipping.dll](file:///T:/EAC%20Reversal/02_Game_Launchers_and_SDK/EOSSDK-Win64-Shipping.dll) | x64 | Exports 57 `EOS_AntiCheat*` C-ABI functions (ordinals `27..81`, `634..635`). |
-| **EAC Usermode Service** | [EasyAntiCheat_EOS.exe](file:///T:/EAC%20Reversal/01_Service_and_Driver/EasyAntiCheat_EOS.exe) | x86 | Windows Service (`EasyAntiCheat_EOS`); manages driver lifecycle, TPM attestation, and IPC. |
-| **EAC Kernel Driver** | [EasyAntiCheat_EOS.sys](file:///T:/EAC%20Reversal/01_Service_and_Driver/EasyAntiCheat_EOS.sys) | x64 | Ring-0 enforcement driver (`EasyAntiCheat_EOSSys`, v3.2.0, `Core.pdb`). |
-| **Encrypted Runtime Module** | [easyanticheat_x64.eac](file:///T:/EAC%20Reversal/04_Cached_Runtime_Module_prod-fn/easyanticheat_x64.eac) | x64 | Chain-cipher-encrypted PE DLL (`32,524,216` B) loaded into the game process. |
-| **Game Config & Certs** | [Settings.json](file:///T:/EAC%20Reversal/03_Game_EasyAntiCheat_Folder/Settings.json), [base.cer](file:///T:/EAC%20Reversal/03_Game_EasyAntiCheat_Folder/Certificates/base.cer) | Data | `productid: "prod-fn"`, `sandboxid: "fn"`, X.509 cert (`CN=prod-fn`). |
-
----
-
-## 2. End-to-End Boot & Handshake Sequence
+Fortnite's `EAC-EOS` launch is a multi-process pipeline spanning a bootstrapper, launcher, Windows service, protected game process, and kernel driver.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant L as "FortniteLauncher.exe"
-    participant G as "Game + EOSSDK-Win64-Shipping.dll"
-    participant S as "EasyAntiCheat_EOS.exe (Service)"
-    participant K as "EasyAntiCheat_EOS.sys (Ring-0)"
-    participant M as "easyanticheat_x64.eac (Unpacked DLL)"
-    participant B as "Epic EOS Backend"
+    participant Boot as FortniteBootstrapper.exe
+    participant Launch as FortniteLauncher.exe
+    participant Wrap as FortniteClient_EAC_EOS.exe
+    participant Svc as EasyAntiCheat_EOS.exe (SYSTEM)
+    participant Drv as EasyAntiCheat_EOS.sys (Ring-0)
+    participant Game as Protected Game Process
+    participant EOS as Epic Online Services
 
-    L->>G: "Spawn protected process with Settings.json (prod-fn)"
-    G->>S: "StartServiceW('EasyAntiCheat_EOS') via ADVAPI32"
-    S->>S: "Validate base.cer & driver code-signing cert (CRYPT32)"
-    S->>S: "Collect TPM Platform Quote via tbs.dll (Tbsip_Submit_Command)"
-    S->>K: "CreateServiceW / NtLoadDriver ('EasyAntiCheat_EOSSys')"
-    K->>K: "DriverEntry (0x14026aeb8): GS cookie, .data init, .text self-hash"
-    K->>K: "Register ObRegisterCallbacks, CmRegisterCallback, FltRegisterFilter, Ps* notifies"
-    S->>M: "Read cached easyanticheat_x64.eac & decrypt chain cipher"
-    G->>M: "Map decrypted PE (exports a, b, c, d, e) into game space"
-    S-->>G: "Signal Global\\EasyAntiCheat_EOSEventDriver & EOSEventGame"
-    G->>M: "EOS_AntiCheatClient_BeginSession -> initialize telemetry"
-    M->>K: "IOCTL / shared section (Global\\EasyAntiCheat_EOSBin)"
-    M->>B: "Upload signed heartbeat & sdkevents (api.epicgames.dev)"
+    Boot->>Launch: Spawn with Product/Deployment/Sandbox IDs
+    Launch->>Wrap: Load easyanticheat_x64.eac -> DecryptPayload()
+    Wrap->>Wrap: Call export d() (0x208aa) -> pre-flight checks
+    Wrap->>Svc: StartServiceW("EasyAntiCheat_EOSSys")
+    Svc->>Svc: Verify base.cer / base.bin + ErrRpt_* state
+    Svc->>Svc: Create Global\EasyAntiCheat_EOSBin (96 MiB)
+    Svc->>Svc: Create 3 Named Events (Module, Driver, Game)
+    Svc->>Drv: CreateServiceW + StartServiceW (extracts .sys)
+    Drv->>Drv: Self-hash .text, register callbacks + \Device\EasyAntiCheat_EOS
+    Svc->>Wrap: Signal EOSEventDriver & EOSEventModule
+    Wrap->>Game: Spawn protected game, signal EOSEventGame
+    Game->>Drv: CreateFileW(\\.\EasyAntiCheat_EOS) -> handle 0x12019f
+    Game->>EOS: EOSSDK BeginSession -> PollStatus -> Heartbeats
 ```
 
 ---
 
-## 3. Service (`EasyAntiCheat_EOS.exe`) Internals
+## 2. Captured Process Roles & Shared Objects
 
-Inspection of [EasyAntiCheat_EOS.exe](file:///T:/EAC%20Reversal/01_Service_and_Driver/EasyAntiCheat_EOS.exe) (1,041,336 B, x86) vs [EasyAntiCheat_EOS.exe.bak](file:///T:/EAC%20Reversal/01_Service_and_Driver/EasyAntiCheat_EOS.exe.bak) (1,039,800 B, delta 1,536 B) confirms both share identical 9-DLL import tables:
-
-- **`ADVAPI32.dll` (39 imports):** `CreateServiceW`, `ChangeServiceConfig2W`, `StartServiceW`, `ControlService`, `ConvertStringSecurityDescriptorToSecurityDescriptorW` (locks down ACLs on shared objects and service handles).
-- **`CRYPT32.dll` (15 imports) & `ncrypt.dll` (4 imports):** Validates Authenticode/DigiCert Trusted G4 chains on `EasyAntiCheat_EOS.sys` and parses [base.cer](file:///T:/EAC%20Reversal/03_Game_EasyAntiCheat_Folder/Certificates/base.cer) (`Epic Games -> Online Services -> Anti-Cheat Integrity Intermediate CA -> CN=prod-fn`).
-- **`tbs.dll` (5 imports):** `Tbsi_Context_Create`, `Tbsip_Submit_Command`, `Tbsi_GetDeviceInfo` — communicates directly with the TPM Base Services (`SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys`) to sign hardware attestation quotes stored under `SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation`.
-- **`WS2_32.dll` (25 imports):** Handles local socket/network transport and telemetry uploads to:
-  - `https://api.epicgames.dev/telemetry/data/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=sdkevents&AppID=EOSSDK.An...`
-  - `https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=eteventstream&AppID=easyantich...`
-
-### 3.1 Named Kernel Synchronization & IPC Primitives
-
-From string extraction in [extract_ipc_strings.py](file:///T:/EAC%20Reversal/Analysis/extract_ipc_strings.py), the service, driver, and usermode module coordinate via four global kernel objects:
-
-| Object Name | Type | Purpose |
+| Component | Binary / Name | Role & Observed Kernel State |
 | :--- | :--- | :--- |
-| `Global\EasyAntiCheat_EOSBin` | Section / Shared Memory | Zero-copy ring/command buffer between service, game module, and driver. |
-| `Global\EasyAntiCheat_EOSEventDriver` | Named Event | Signaled when `EasyAntiCheat_EOS.sys` completes initialization. |
-| `Global\EasyAntiCheat_EOSEventGame` | Named Event | Signaled by the game process / `EOSSDK` session lifecycle. |
-| `Global\EasyAntiCheat_EOSEventModule` | Named Event | Signaled when `easyanticheat_x64.eac` is decrypted, mapped, and ready. |
+| **EAC Service** | `EasyAntiCheat_EOS.exe` (`1,041,336` B, 32-bit) | Creates/owns `Global\EasyAntiCheat_EOSBin` (`96 MiB` pagefile-backed section), owns full-access handles to all 3 readiness events, waits on `EOSEventGame`, holds TPM (`tbs.dll`), CNG (`KsecDD`), `CRYPT32`, `NSI`/`AFD` (`TCP/443`), and EventLog handles. |
+| **EAC Wrapper** | `FortniteClient-Win64-Shipping_EAC_EOS.exe` (`5,210,040` B) | Maps second view of `EasyAntiCheat_EOSBin`, holds `SYNCHRONIZE \| EVENT_MODIFY_STATE` handle to `EOSEventGame`, opens `\Device\EasyAntiCheat_EOS` (`0x12019f`). |
+| **Protected Game** | `FortniteClient-Win64-Shipping.exe` | Holds own `FILE_OBJECT` to `\Device\EasyAntiCheat_EOS` (`0x12019f`), loads `EOSSDK-Win64-Shipping.dll` (`57` `EOS_AntiCheat*` exports), expands to >150 threads and thousands of handles. |
+| **Kernel Driver** | `EasyAntiCheat_EOS.sys` (`39,930,520` B) | Registers `\Driver\EasyAntiCheat_EOSSys`, `\Device\EasyAntiCheat_EOS`, `\GLOBAL??\EasyAntiCheat_EOS`, 7 callback families, and minifilter. |
+
+### 2.1 Shared Staging Section (`Global\EasyAntiCheat_EOSBin`)
+- **Backing:** `96 MiB` pagefile-backed section (`_SEGMENT` has `FileObject == NULL`; `u1` identifies the EAC service PID as creator, `u2` identifies the service's `FirstMappedVa`).
+- **Envelope Layout:**
+  - `+0x18`: `uint32_t rawLength`
+  - `+0x1C`: `uint8_t rawDriverPE[rawLength]` — complete `EasyAntiCheat_EOS.sys` image including `IMAGE_DIRECTORY_ENTRY_SECURITY` and primary/nested Authenticode signatures.
+- Both the service and wrapper map byte-identical views of this section.
+
+### 2.2 Named Readiness Events
+| Event Object | Early Launch Epoch | Steady State |
+| :--- | :--- | :--- |
+| `Global\EasyAntiCheat_EOSEventModule` | Signaled, 0 waiters | Signaled, 0 waiters |
+| `Global\EasyAntiCheat_EOSEventDriver` | Signaled, 0 waiters | Signaled, 0 waiters |
+| `Global\EasyAntiCheat_EOSEventGame` | Unsignaled, 1 EAC service waiter | Signaled, 0 waiters |
 
 ---
 
-## 4. `easyanticheat_x64.eac` Payload Format & Unpacking
+## 3. Device Namespace, ACLs & `IRP_MJ_DEVICE_CONTROL`
 
-The cached runtime module [easyanticheat_x64.eac](file:///T:/EAC%20Reversal/04_Cached_Runtime_Module_prod-fn/easyanticheat_x64.eac) (`32,524,216` B, SHA256 `127dbd7ffcbe0eb35218cd6946bdcf83515cfce21a4e84e4dcd93e3193cac4cf`) is **not** a raw PE on disk (starts with `a7d57e0a0d0f1219...`).
+### 3.1 Native Objects & Security Descriptors
+- **Driver Object:** `\Driver\EasyAntiCheat_EOSSys`
+  - `LocalSystem`: `0x001f01ff` (`FULL_CONTROL`)
+  - `Built-in Administrators`: `0x001200a9` (`READ_CONTROL | GENERIC_READ | GENERIC_EXECUTE`)
+- **Device Object:** `\Device\EasyAntiCheat_EOS`
+  - `DeviceType`: `0x22` (`FILE_DEVICE_UNKNOWN`)
+  - `Flags`: `0x40` (`DO_DEVICE_HAS_NAME`)
+  - `Characteristics`: `0x100` (`FILE_DEVICE_SECURE_OPEN`)
+  - `StackSize`: `1`, `DeviceExtension`: `NULL`, `AttachedDevice`: `NULL`
+- **Symbolic Link:** `\GLOBAL??\EasyAntiCheat_EOS` -> `\Device\EasyAntiCheat_EOS`
+  - `Everyone (WD)` / `All Application Packages (AC)`: `0x00020001` (`SYMBOLIC_LINK_QUERY | READ_CONTROL`)
+  - `LocalSystem (SY)` / `Administrators (BA)`: `0x000f0001`
 
-### 4.1 Chain-Cipher Decryption Algorithm
+### 3.2 MajorFunction Dispatch Table
+- `IRP_MJ_CREATE` (`0x00`) and `IRP_MJ_CLOSE` (`0x02`) share a single 13-node handler that performs **zero** reads from `DEVICE_OBJECT`, `FILE_OBJECT`, `DesiredAccess`, or caller token; it sets `IoStatus.Status = STATUS_SUCCESS`, `IoStatus.Information = 0`, calls `IofCompleteRequest(IRP, IO_NO_INCREMENT)`, and returns `STATUS_SUCCESS`.
+- `IRP_MJ_DEVICE_CONTROL` (`0x0E`) enters the protected command dispatcher.
+- All other 25 `MajorFunction` slots (including `IRP_MJ_CLEANUP`) point to `nt!IopInvalidDeviceRequest` (`STATUS_INVALID_DEVICE_REQUEST`).
 
-Verified via [unpack_eac.py](file:///T:/EAC%20Reversal/Analysis/unpack_eac.py), the payload uses a reverse-pass byte-chaining cipher (matching `CryptoUtils::DecryptPayload`):
-
-```python
-def decrypt_payload(data: bytearray) -> bytearray:
-    n = len(data)
-    b = bytearray(data)
-    b[n - 1] = (b[n - 1] + 3 - 3 * n) & 0xFF
-    for i in range(n - 2, 0, -1):
-        b[i] = (b[i] + (-3 * i - b[i + 1])) & 0xFF
-    b[0] = (b[0] - b[1]) & 0xFF
-    return b
-```
-
-Applying this transform yields a **directly valid x64 PE DLL** (`MZ` header `4d5a7800...`, no secondary Kraken decompression needed for this build) saved at [easyanticheat_x64.unpacked.dll](file:///T:/EAC%20Reversal/Analysis/Unpacked_EAC/easyanticheat_x64.unpacked.dll) (`TimeDateStamp: 2026-11-11 09:13:53 UTC`, 48 minutes after `EasyAntiCheat_EOS.sys`).
-
-### 4.2 Configuration & Certificate Artifacts
-
-- [base.cer](file:///T:/EAC%20Reversal/03_Game_EasyAntiCheat_Folder/Certificates/base.cer) (`1,140` B): DER-encoded X.509 v3 certificate (`2023-04-17` to `2083-04-17`) binding `prod-fn` to Epic's `Anti-Cheat Integrity Intermediate CA`.
-- [base.bin](file:///T:/EAC%20Reversal/03_Game_EasyAntiCheat_Folder/Certificates/base.bin) (`62,825` B): Header `EAC\x00\x05\x00\x00\x00` followed by signed/encrypted game integrity catalog & ruleset.
-- [settings.bin](file:///T:/EAC%20Reversal/04_Cached_Runtime_Module_prod-fn/settings.bin) (`316` B): Header `EACS\x01\x00\x00\x00` followed by encrypted persistent client settings (`AntiCheatClientPersistentSettings`).
-- [easyanticheat_x64.eac.metadata](file:///T:/EAC%20Reversal/04_Cached_Runtime_Module_prod-fn/easyanticheat_x64.eac.metadata) (`88` B): Plaintext CDN cache validator: `sha1=a7c115fbbcfb765b8a73940f715ea0c6cff34c90`, `etag="dbbe4d6e04cb90e20470d42edf553199"`.
+### 3.3 `DEVICE_CONTROL` Command Classes
+The dispatcher reads `IRP->CurrentStackLocation` and `Parameters.DeviceIoControl.IoControlCode` (XOR-masked per session with `g_sessionCookie` / `ioctlXorKey` in `a.dll`/`b.dll`), separating **15 `METHOD_NEITHER` control-flow classes** (14 delegated handlers + 1 inline):
+- Validates `InputBufferLength` / `OutputBufferLength` with exact boundary checks (`15/16` bytes, `0x237/0x238` bytes, and singleton lengths), `Type3InputBuffer` (null-pointer split), and `IRP->UserBuffer`.
+- One class forwards `(InputBufferLength, Type3InputBuffer)` and `(OutputBufferLength, UserBuffer)` directly into an internal state-derived handler.
+- Deeper per-call authorization (session token / protected-PID verification) executes inside the delegated handlers or via global state maps rather than in the `CREATE` path.
 
 ---
 
-## 5. Failure Modes & Pre-Launch Diagnostics
+## 4. Service (`EasyAntiCheat_EOS.exe`) Internals
 
-From plaintext strings in [easyanticheat_x64.unpacked.dll](file:///T:/EAC%20Reversal/Analysis/Unpacked_EAC/easyanticheat_x64.unpacked.dll), the service/module enforces strict environment preconditions before allowing the game to enter a match:
+### 4.1 CLI Subcommands (`EasyAntiCheat_EOS_Setup.exe` / Service)
+1. `install <productid>` — copies setup to `C:\Program Files (x86)\EasyAntiCheat_EOS` and registers `EasyAntiCheat_EOSSys`.
+2. `uninstall <productid>` — removes product registration and `%AppData%\EasyAntiCheat` cache if last game.
+3. `repair` — runs `uninstall` + `install` for most recent product.
+4. `qa-factory-reset` — wipes all `EasyAntiCheat_EOS` installation and cache directories.
+5. `verify-installation <productid>` — exits `0` if installed, non-zero otherwise.
+6. `verify-and-install <productid>` — verifies or installs in-place.
 
-| Error Key | Condition Checked |
-| :--- | :--- |
-| `launcher_error.error_kernel_dse` | Driver Signature Enforcement (DSE) disabled (`g_CiOptions`). |
-| `launcher_error.error_kernel_debug` | Kernel debugging enabled (`KdDebuggerEnabled`). |
-| `launcher_error.error_kernel_modified` | Patched Windows boot loader / PatchGuard (KPP) disabled. |
-| `launcher_error.error_driver_verifier_enabled` | Windows Driver Verifier active on system/EAC. |
-| `launcher_error.error_forbidden_driver` / `unrecognized_blacklisted_driver` | Known vulnerable BYOVD driver or unsigned driver loaded. |
-| `launcher_error.error_certificate_validation` | DigiCert / Epic X.509 chain failure on `.sys` or `base.cer`. |
+### 4.2 Registry Telemetry (`HKLM\Software\EasyAntiCheat_EOS\ErrRpt_*`)
+The service maintains **25** crash/init diagnostic values (`UTF-16LE` in `.rdata`):
+- **Init State:** `ErrRpt_LastInitTime`, `ErrRpt_LastInitProductId`, `ErrRpt_LastInitSandboxId`, `ErrRpt_LastInitDeploymentId`, `ErrRpt_LastInitBuildId`, `ErrRpt_LastInitInfo1`, `ErrRpt_LastInitInfo2`, `ErrRpt_LastProductId`, `ErrRpt_LastUnloadDuration`, `ErrRpt_ServiceState`, `ErrRpt_GameState`.
+- **Crash State:** `ErrRpt_GameCrashPID`, `ErrRpt_GameCrashProductId`, `ErrRpt_GameCrashCreateTime`, `ErrRpt_GameCrashExitTime`, `ErrRpt_GameCrashExitStatus`, `ErrRpt_GameCrashInfo01`, `ErrRpt_GameCrashInfo07..14`.
+
+### 4.3 TPM 2.0 Attestation & EventLog XPath Queries
+- **TPM (`tbs.dll` + `TpmCoreProvisioning.dll`):** Calls `Tbsi_Context_Create` / `Tbsip_Submit_Command` / `Tbsi_GetDeviceInfo`, retaining live `TPM2_GetCapability` (`TPM_CAP_HANDLES`, handle `0x810eac00`) and `TPM2_ReadPublic` (`0x810eac00`) command buffers. Queries `SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys`, `PcpTpmPersistentKeyBlob`, `TpmRetrieveEkCertificate`, and `SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation`.
+- **Windows EventLog XPath:** Subscribes to system events using the template:
+  `Event/System/TimeCreated[timediff(@SystemTime) <= ... and Event/System/Provider[@Name='... and Event/System/Provider[@EventSourceName='... and Event/System/EventID=...`
+
+### 4.4 Telemetry Upload Channels & Event Catalog
+The service uploads JSON payloads (`{"Events":[{"EventName":"..."}]}`) via `winhttp.dll` / `libcurl` to two endpoints:
+1. `https://api.epicgames.dev/telemetry/data/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=sdkevents&AppID=EOSSDK.AntiCheatExt.Service&SessionId=`
+2. `https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=eteventstream&AppID=easyanticheat&SessionId=`
+
+**24 `AntiCheat.*` Event Names extracted from `.rdata`:**
+- `AntiCheat.Error.IntegrityViolation`, `AntiCheat.Error.ServiceUpdateFailed`, `AntiCheat.Error.Bugcheck`, `AntiCheat.Error.BugcheckDetailed`, `AntiCheat.Error.GameTrust`, `AntiCheat.Error.GameApplicationError`, `AntiCheat.Error.GameHardError`, `AntiCheat.Error.Launch`, `AntiCheat.Error.ValidateError`, `AntiCheat.Error.GameException`, `AntiCheat.Error.NetworkProtocol`, `AntiCheat.Error.Theia`, `AntiCheat.Error.Undefined`
+- `AntiCheat.Warning.ChunkFailure`, `AntiCheat.Warning.GameTerminationAbnormal`, `AntiCheat.Warning.AbnormalShutdown`, `AntiCheat.Warning.BadOSVersion`
+- `AntiCheat.Info.DriverInitResult`, `AntiCheat.Info.DriverInitTime`, `AntiCheat.Info.DriverUnloadDuration`, `AntiCheat.Info.SandboxInfo`, `AntiCheat.Info.SandboxEventInfoFile`, `AntiCheat.Info.SandboxProcess`, `AntiCheat.Generic.TestValue`
+
+---
+
+## 5. `easyanticheat_x64.eac` Chain-Cipher Unpacking
+
+`easyanticheat_x64.eac` (`32,524,216` bytes) is decrypted in-place via a **reverse-pass byte-chaining cipher** (`scripts/unpack_eac.py`):
+1. Iterates backwards from `len - 1` down to `1`: `buf[i] = (buf[i] - buf[i - 1]) & 0xFF`.
+2. Finalizes byte `0` against a constant seed.
+3. Result (`easyanticheat_x64.unpacked.dll`) is a valid x64 PE (`ImageBase = 0x180000000`, exports `a`, `b`, `c`, `d`, `e`, `RSDS` PDB `a.dll`).

@@ -1,0 +1,659 @@
+Yg:a
+JZJ{.
+#FLR
+_QS}
+_f[s
+-LT8
+"LFi
+<e[;.
+D8Cl=
+!bMRs
+vRQ>
+8STs
+LwH'
+K.$W
+VOS/
+mhaE
+Junn*7
+_#or
+~ELh^
+g4jT
+'6KqJ
+m0 ,
+3lbDG
+%]Gmk
+ddety,
+ksN/
+>LDS
+&v2M
+7j|.
+LhD9sUuMQ
+rAbL
+^H'gI
+I&{h
+Bp./
+A,GW`
+:jty
+sqh`
+i%zr
+;2m(
+4[oZ
+X/*I
+E"#/0
+v",F9n
+bnPP
+k`)9
+$UZ7
+8nY{B
+Launch Error
+Error Code:
+Couldn't start the game
+Please help us by reporting this issue.
+We're sorry, we had a problem starting your game
+Send error report
+Easy Anti-Cheat can check online for a solution for the problem and try to help in resolving it.
+Go online for a solution and close the game.
+Close the game.
+Show details
+Hide details
+Easy Anti-Cheat successfully loaded in-game
+Failed to start the game
+Debugger has been detected. Please unload it and try again
+Please use the 64-bit version of the game
+Failed to execute the game process.
+Insufficient memory to start the game
+Patched Windows boot loader detected
+Forbidden Windows kernel modification detected
+The process terminated abruptly
+DotLocal DLL redirection detected.
+Maximum simultaneous game instances reached!
+Unexpected error.
+Unconfigured game. Cannot continue.
+Cannot run the game through a network share. (UNC path)
+Unrecognized game client. Cannot continue.
+Forbidden tool
+Unexpected error. {0}
+Game Security Violation {0}
+Game client encountered an application error. Error code: {0}
+ARM64 CPU is not supported.
+Validation of the anti-cheat configuration failed.
+Insufficient memory to start the game {0}
+Unexpected error. (Failed to open driver handle)
+An incompatible Easy Anti-Cheat driver version is already running. Please exit other running games or reboot
+Unexpected error. (Another launcher is already running)
+Easy Anti-Cheat cannot run under Windows Safe Mode
+Easy Anti-Cheat cannot run if Driver Signature Enforcement has been disabled
+Please close {0} before starting the game
+Please unload {0} before starting the game
+N/A has been detected. Please unload it and try again.
+Patched Windows boot loader detected. (Kernel Patch Protection disabled)
+Easy Anti-Cheat cannot run if Dynamic Tracing (DTrace) is enabled
+Easy Anti-Cheat cannot run if Kernel Debugging is enabled
+Unexpected error. (Game already running)
+Cannot run under Virtual Machine.
+{0} is required to play.
+Easy Anti-Cheat cannot run with Driver Verifier enabled.
+The driver {0} is loaded but its file is missing. Please reboot your system to unload the driver.
+The driver {0} is loaded without valid signature. Please reboot your system to unload the driver.
+Cannot create service {0}
+An incompatible Easy Anti-Cheat service is already running. Please exit other running games or reboot
+Easy Anti-Cheat is not installed.
+An application using Easy Anti-Cheat is already running! {0}
+Easy Anti-Cheat installation folder has been encrypted
+Insufficient privileges
+Easy Anti-Cheat service update timed out.
+Insufficient disk space.
+Bad EXE file.
+Error validating Easy Anti-Cheat code signing certificate
+Windows 10 version 22H2 or newer is required. Please upgrade your OS.
+Failed to get the process' path
+The game is installed under a case-sensitive directory in path.
+Failed to set environment variables for game process.
+c3<s
+zACe}=
+NW}<
+kK_(
+KaA]
+jQ>h
+>DxQ
+5kJX.7
+98!t'
+*dTO
+KwB]P0
+R@TY7m
+-cS*
+;BW/
+J?6H
+mSSN
+"z9m
+aQBsX9
+b!8!
+u$J)Id
+R|8W
+il[#p
+^X`B
+en_us
+1TF(
+$|ve
+hNlm
+Z"R>
+u>!-
+][Wb
+ ]eg
+?|!$V
+"4)Py
+s>0I
+$k~LV
+Q9.x,
+FJLJ}
+WPW(j?f
+(2S~
+Ld<T
+7C1{
+]Uj)s
+NC<9
+77<}
+>ZYs<
+HCY'1I 
+j7)}
+Bb[>p
+G<sKL
+Ydj]
+LQc4R
+eyLF.
+GwO4
+=Ld9
+]'}ah
+<Dh9
+?drE
+tbh%^P
+<tMV
+r:6f
+F."i
+6ha[
+odw [-
+fmd&"
+@fTW
+2 -z
+}vN5
+0{mQA
+f{9Yl[
++o,"
+QvLR=
+DB(Ku
+6[LAD8
+V4"G
+kPjy
+`7/Y
+f<y'
+$^2;
+M#FH
+}v#V
+_&7S
+H|;p
+giUnJ}
+6 ;u
+!L7LM
+irE(
+;"T+tdK
+9TK^
+Ujrl
+KD7v{
+[r%[
+'S<t
+_Xyr
+n}gy
+c>-d{p
+^" %
+=8b.
+,|[Xl=*}
+dxVE;Jk
+`"w\
+=+O}(
+@`(~
+\osv
+WvfQ
+Ks>d
+}Y~m
+GANy
+`Q P)D
+&_7\>
+/5b5
+\RS^>
+{[d0
+3$P5w8
+3 sSm,S
+MTa!
+,|-d
+a&E#-
+[*?:zP
+T&i]0}
+!BnZ`+
+*9K&
+q^;%o
+UOW9
+BjAu
+CT D#
+yYM:
+>izErf
+%E(!
+3f`}
+OQKe$
+z|r*
+&Y_Y
+Y<D)ha
+^%%m
+q/|*
+Z~7^
+=K}g
+)..cm
+ajPs
+DsP|
+R7D%cK
+*|.O
+),f(
+`YcD
+y6W6=
+!:WB
+I8~f
+[^n&
+2Y)F
+^sLH
+T:v?
+K%X7
+!2$I
+kX%O5
+L>L3
+V/j0%
+:Ecd
+[<a<
+76uW
+Y<ia?
+(df"
+hFdo
+&,Vk
+B^^#
+23lJ
+Q)&u
+5}2K
+RY8G
+.u,|
+v=9A
+-+CE'
+U18vpW
+Q~@j
+KdS'
+%A6^
+U/2zI
+MUN!
+If?p
+{J^zC!
+@x!B r
+4E:m6
+\lczn
+C=zgy
+>#mh
+58S^
+9]8R
+eyf)
+XKad
+l9}g`
+o`wP
+_M.X 0
+"ba#Ln1
+2g23
+2]af%
+i}K7
+dsW}
+(sW%
+Dd)[
+sOZ$
+;d t
+7J:u{
+b"ZQ
+`.zXgH
+8+YR
+hb E
+kN $
+{{sn
+C{W-Yv
+x@:2|d>^]
+OzBV
+!kqUG
+}:~<X
+)Mv7
+=oX~d=
+>d7vl__
+7}DT
+X7L3
+<mB>h;
+X#[YU
+ze7K
+&P!fI
+a%Bw
+3brq6
+.T:0
+&g?i
+O`!)o
+pjh11
+_Di\
+u.<S
+>H=;
+"fe0
+W@Jb
+(`FdZu
+Ue?))r
+My<Xz`
+*fc@
+G8{2
+s))$A
+.0Z9
+<:!9<=*
+@6?E
+n;|*
+;TQH
+C0Sx
+3l:"
+eX<`Z
+'Xr9:
+Zw |
+V$G<
+Twr_.
+{%u}
+DriverInit Error: {0}
+HideToolz
+launcher_error.error_memory
+NtWriteVirtualMemory
+NtAllocateVirtualMemory
+launcher_error.error_failed_path_query
+launcher_error.error_memory_ex
+setup_error.error_service_ex
+launcher_error.error_generic_ex
+RWDrv
+%llu
+launcher_error.error_service_update_timeout
+host
+bugreport.chk_sendreport
+WinDivert
+launcher_error.error_start
+Secure Boot
+bugreport.btn_exit
+VirtualBox Exploit
+launcher_error.error_instance_count_limit
+64bit
+32bit
+extended master secret
+launcher_error.error_bad_exe_format
+setup_error.error_rights
+launcher_error.error_unknown_process
+NtCreateUserProcess
+bugreport.btn_showdetails
+bugreport.btn_hidedetails
+Iuebesks
+VirtualHardwares
+launcher_error.error_set_environment_variables
+Xenos Injector
+launcher_error.error_forbidden_driver
+launcher_error.error_unrecognized_blacklisted_driver
+launcher_error.error_deleted_driver
+launcher_error.error_unsigned_driver
+Windows Kernel Explorer
+Process Hacker
+launcher_error.error_another_launcher
+launcher_error.error_debugger
+launcher_error.error_patched_boot_loader
+bugreport.lbl_header
+Unknown
+Connection
+launcher_error.error_game_security_violation
+launcher_error.error_configuration_validation
+launcher_error.error_certificate_validation
+launcher_error.launcher_error::error_application
+launcher_error.error_incompatible_driver_version
+key expansion
+game_error.error_tool_forbidden
+launcher_error.error_uncpath_forbidden
+WinPmem
+launcher_error.error_forbidden_tool
+ntdll.dll
+game_error.error_virtual
+launcher_error.error_dotlocal
+Global Hack
+%i.%i.%i
+content-length
+Content-Length
+launcher_error.error_case_sensitive_game_path
+launcher_error.error_process_crash
+launcher_error.error_kernel_debug
+launcher_error.error_already_running
+launcher_error.error_game_running
+zh_tw.cfg
+eu.cfg
+ast.cfg
+eu_es.cfg
+ast_es.cfg
+gl_es.cfg
+ca_es.cfg
+es_gq.cfg
+gl.cfg
+zh_hk.cfg
+ca.cfg
+WinDbg
+BattlEye
+bugreport.btn_continue
+launcher_error.error_failed_to_execute
+close
+launcher_error.error_kernel_dse
+game_error.error_missing_secure_core_feature
+Moonlight Engine
+Cheat Engine
+launcher_error.error_unknown_game
+bugreport.title
+launcher_error.error_driver_handle
+launcher_error.error_safe_mode
+bugreport.error_code
+launcher_error.error_incompatible_service
+StartService
+launcher_error.error_disk_space
+setup_error.error_encrypted
+launcher_error.error_win10_22h2_required
+setup_error.error_not_installed
+failed
+launcher_error.error_driver_verifier_enabled
+launcher_error.error_dtrace_enabled
+launcher_error.error_kernel_modified
+client finished
+server finished
+launcher_error.error_patched
+launcher_error.success_loaded
+launcher_error.error_generic
+%04d-%02d-%02dT%02d:%02d:%02d.%03dZ
+CPU-Z
+0x%llX
+\u%04X
+0x%X
+%s:%X:%X
+SHGetFolderPathW
+ShellExecuteW
+IOMMU
+WIN64AST
+W2U8_ERROR
+eckey.Q
+WinIO
+rsa.N
+HVCI
+EC_DH
+START_PENDING
+STOP_PENDING
+CONTINUE_PENDING
+PAUSE_PENDING
+ACE-BASE
+rsa.E
+LiveKD
+SERVICE_PAUSED
+TermDD
+EchoAC
+TLS-RSA-WITH-AES-128-CBC-SHA
+TLS-ECDHE-RSA-WITH-AES-128-CBC-SHA
+TLS-DHE-RSA-WITH-AES-128-CBC-SHA
+TLS-RSA-WITH-AES-256-CBC-SHA
+TLS-ECDHE-RSA-WITH-AES-256-CBC-SHA
+TLS-DHE-RSA-WITH-AES-256-CBC-SHA
+0123456789
+with 577
+TLS-RSA-WITH-AES-128-GCM-SHA256
+TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256
+TLS-DHE-RSA-WITH-AES-128-GCM-SHA256
+TLS-RSA-WITH-AES-128-CBC-SHA256
+TLS-ECDHE-RSA-WITH-AES-128-CBC-SHA256
+TLS-DHE-RSA-WITH-AES-128-CBC-SHA256
+TLS-RSA-WITH-AES-256-CBC-SHA256
+TLS-DHE-RSA-WITH-AES-256-CBC-SHA256
+TLS-RSA-WITH-AES-256-GCM-SHA384
+TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384
+TLS-DHE-RSA-WITH-AES-256-GCM-SHA384
+TLS-ECDHE-RSA-WITH-AES-256-CBC-SHA384
+NtWow64WriteVirtualMemory64
+NtWow64AllocateVirtualMemory64
+PCHunter64
+launcher_error.error_unsupported_arm64
+launcher_error.error_bitset_64
+PowerTool X64
+ARM64
+WinD64
+x86-64
+bugreport.lbl_body3
+with 193
+bugreport.lbl_body2
+MyhProt2
+01DB42
+x86-32
+SHA512
+File failed with 112
+bugreport.lbl_body1
+secp256r1
+brainpoolP256r1
+secp384r1
+brainpoolP384r1
+secp224r1
+secp192r1
+brainpoolP512r1
+secp521r1
+secp256k1
+secp224k1
+secp192k1
+SHA1
+HTTP/
+Initialization timeout.
+(Code: {0})
+(SetEvent failed: {0})
+(OpenEvent failed: {0})
+(QueryServiceStatus failed: {0})
+(OpenSCManager failed: {0})
+(OpenFileMapping failed: {0})
+(StartService failed: {0})
+(OpenService failed: {0})
+(CreateThread: {0})
+%u.%u %s (Build %u.%u)
+SMEP Bypass (C)
+SMEP Bypass (B)
+ (0xC0020016)
+ (0xC0020015)
+ (0xC0030004)
+ (4)
+ (3)
+ (0xC0010002)
+ (2)
+ (1)
+ (#1)
+WaitForSingleObject failed (
+Key not found '
+Section not found '
+Identifier syntax error: expected "<section>.<key>"
+POST 
+GET 
+UUID: %s
+Error Code: %i
+Process Exit Code: %Xh
+Process list:
+ HTTP/1.1
+ProductId: %i (%s)
+Windows Version: %i.%i (Build %i)
+CONNECT %s:%d HTTP/1.1
+Host: %s
+Fast
+_kmgt
+Kraken
+null
+normal
+Normal
+None
+Selkie
+lamsub
+Hydra
+LZHLW
+LZBLW
+LZNIB
+LZNA
+LZB16
+ identity
+VeryFast
+SuperFast
+default
+BitKnit
+Leviathan
+Too High
+subandf
+aggressive
+disable
+Mermaid
+Optimal5
+HyperFast4
+Optimal4
+HyperFast3
+Optimal3
+suband3
+HyperFast2
+Optimal2
+HyperFast1
+Optimal1
+multiarray%s %d->%d : {
+%s (%d) : %s
+newlz chunk type %d = %s [%d->%d]
+newlzf chunk type %d = %s [%d->%d]
+newlzhc chunk type %d = %s [%d->%d]
+RSDS
+a.dll
+CloseHandle
+CreateEventW
+CreateThread
+DeleteFileW
+GetExitCodeProcess
+GetLastError
+GetLocaleInfoW
+GetModuleHandleW
+GetProcessHeap
+GetSystemTimeAsFileTime
+GetTempPathW
+HeapAlloc
+HeapFree
+LoadLibraryW
+MapViewOfFile
+OpenEventW
+OpenFileMappingW
+OpenProcess
+OutputDebugStringA
+SetEnvironmentVariableW
+SetEvent
+UnmapViewOfFile
+WaitForSingleObject
+WaitForSingleObjectEx
+CloseServiceHandle
+ControlService
+OpenSCManagerW
+OpenServiceW
+QueryServiceConfigW
+QueryServiceStatus
+StartServiceW
+KERNEL32.dll
+ADVAPI32.dll
