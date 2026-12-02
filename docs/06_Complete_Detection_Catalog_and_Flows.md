@@ -1,6 +1,9 @@
 # 06. Complete EAC-EOS Detection Catalog, Mechanisms & Execution Flows
 
-> **Scope:** Exhaustive technical reference of **every check, detection surface, telemetry tag, and end-to-end execution/reporting flow** in Fortnite's **Easy Anti-Cheat (EOS)** stack across [EasyAntiCheat_EOS.exe](../samples/01_Service_and_Driver/EasyAntiCheat_EOS.exe), [easyanticheat_x64.eac](../samples/04_Cached_Runtime_Module_prod-fn/easyanticheat_x64.eac) ([unpacked](../scripts/output/unpacked_dll_strings.txt)), [EOSSDK-Win64-Shipping.dll](../samples/02_Game_Launchers_and_SDK/EOSSDK-Win64-Shipping.dll), [EasyAntiCheat_EOS.sys](../samples/01_Service_and_Driver/EasyAntiCheat_EOS.sys) (v3.2.0, `Core.pdb`), and the server-pushed `pbrules.bin` / `REMOTE_MODULE_LOAD` pipeline.
+> **Scope:** Exhaustive technical reference of **every check, detection surface, memory region reference, telemetry tag, and end-to-end execution/reporting flow** in Fortnite's **Easy Anti-Cheat (EOS)** stack across [EasyAntiCheat_EOS.exe](../samples/01_Service_and_Driver/EasyAntiCheat_EOS.exe), [easyanticheat_x64.eac](../samples/04_Cached_Runtime_Module_prod-fn/easyanticheat_x64.eac) ([unpacked](../scripts/output/unpacked_dll_strings.txt)), [EOSSDK-Win64-Shipping.dll](../samples/02_Game_Launchers_and_SDK/EOSSDK-Win64-Shipping.dll), [EasyAntiCheat_EOS.sys](../samples/01_Service_and_Driver/EasyAntiCheat_EOS.sys) (v3.2.0, `Core.pdb`), and the server-pushed `pbrules.bin` / `REMOTE_MODULE_LOAD` pipeline.
+>
+> - **Sections 1–10:** Detection mechanisms, telemetry tags, and enforcement flows.
+> - **Section 11:** [Complete Memory Region Reference & Verification Matrix](#11-complete-memory-region-reference--verification-matrix) — exact VAs/RVAs, Windows structures, and step-by-step check procedures for every EAC, Usermode, Kernel, Physical, Firmware, and GPU memory region.
 
 ---
 
@@ -418,3 +421,137 @@ EAC's `env_worker` re-reads hardware identifiers approximately **every 30 second
   6. **HWID Ban** (Multi-factor hardware combination hash across TPM/SMBIOS/Disk/MAC/GUID)
   7. **IP / Subnet Ban** (Correlated via `WfpC` / EOS session endpoints)
   8. **Payment / Fraud Ban** (Cross-linked to Epic store/billing)
+
+---
+
+## 11. Complete Memory Region Reference & Verification Matrix
+
+This section documents **every memory region** across EAC's own binaries, the protected game process, Windows kernel space, physical/firmware tables, PCIe/GPU hardware, and CPU privileged registers—with **exact virtual addresses/offsets, Windows structures, and step-by-step verification flows**.
+
+```mermaid
+flowchart TB
+    subgraph Self["11.1 EAC Self-Integrity Regions"]
+        SYS_MEM["EasyAntiCheat_EOS.sys (.text / .rdata / .data / Sec7 Cage)"]
+        DLL_MEM["easyanticheat_x64.unpacked.dll (.text / .data / Sec6) + b.dll"]
+        IPC_MEM["Global\\EasyAntiCheat_EOSBin + Kernel Ring Buffer"]
+    end
+
+    subgraph R3Mem["11.2 Game Process Virtual Memory"]
+        VAD["EPROCESS.VadRoot (VadImageMap / VadPrivate / VadMapped / CoW)"]
+        MOD["PEB->Ldr + Game .text + 10 System DLLs (.text / IAT / EAT)"]
+        TEB["TEB / Stack / .pdata Unwind / VEH List / ApcState"]
+        KUSER["KUSER_SHARED_DATA (0x7FFE0000)"]
+    end
+
+    subgraph R0Mem["11.3 Kernel Memory & CPU State"]
+        OSIMG["ntoskrnl.exe / securekernel.exe / hvix64.exe / hvax64.exe"]
+        DRV["PsLoadedModuleList / MmUnloadedDrivers / PiDDBCacheTable / BigPool"]
+        STACKS["\\Driver\\MouseClass / \\Driver\\stornvme / \\Driver\\disk Dispatch"]
+        CPU["CR0/CR3/CR4 + PML4/PTEs + IDTR/GDTR + DR0..DR7 + MSRs"]
+    end
+
+    subgraph PhysMem["11.4 Physical, Firmware & Hardware Memory"]
+        SMBIOS["Physical SMBIOS (RSMB) + 34 ACPI Tables (XSDT/DMAR/IVRS/MCFG)"]
+        ECAM["PCIe ECAM Config Space (4 KiB/BDF, BARs, DSN 0x0003)"]
+        TPM_MEM["TPM 2.0 EK / PCR[0..8] / WBCL"]
+        GPU_MEM["DXGI/WGC Framebuffer + Swapchain + NvAPI Processes"]
+    end
+
+    SYS_MEM -->|"0x14092c398 Loop + Wdog"| VERIFY["Unified Integrity & Telemetry"]
+    DLL_MEM -->|"integrity_worker (2s jitter)"| VERIFY
+    IPC_MEM -->|"0x1020..0x1200 + AES-GCM"| VERIFY
+    VAD & MOD & TEB & KUSER -->|"scan_worker + ViMm + ETW-TI"| VERIFY
+    OSIMG & DRV & STACKS & CPU -->|"DRIVER_LIST + CALLBACK_DUMP + 93 Probes"| VERIFY
+    SMBIOS & ECAM & TPM_MEM & GPU_MEM -->|"env_worker (30s) + Devi + capture_worker"| VERIFY
+```
+
+---
+
+### 11.1 EAC Self-Integrity & IPC Memory Regions
+
+#### A. `EasyAntiCheat_EOS.sys` (ImageBase `0x140000000`, `39,930,520` B)
+
+| Memory Region | VA Span (`ImageBase = 0x140000000`) | Size | Key Sub-Regions / Anchors | How EAC Checks It |
+| :--- | :--- | ---: | :--- | :--- |
+| **`.text`** | `0x140001000..0x14026aee4` | `0x269ee4` | `DriverEntry` (`0x14026aeb8`), `__security_init_cookie` (`0x14026ae88`), API resolver (`0x1401bf566`, 26 callers), `201` CFF dispatchers (`>= 0x600` B, e.g., `0x1400ac8b7`), `11,772` cage bridges | **`DriverEntry` Self-Hash (`0x14092c398..0x14092e6ba`):** Executes ~1,029,000 basic blocks sequentially reading `.text` from `0x140001000+` via MBA-obfuscated arithmetic. **`Wdog` / `ScCB`:** Periodic runtime `.text` SHA-256 against `SELF_CHECK` challenge. |
+| **`.rdata`** | `0x14026b000..0x140312924` | `0xa7924` | 45-tag manifest (`0x1402fe990..0x1402fea44`), 12 RSA SPKI blobs (`0x14260f9b8..0x142613d17`), 2 `ECS1` ECDSA-P256 keys (`0x1402eaff0`, `0x1402fec70`), `secp256r1` OID (`0x1402d059e`), `.ocx/.sys/.dll` (`0x14030912d..0x140309137`), OS image anchors (`0x14030913c..0x1403091a4`) | Read-only; covered by image-wide integrity checks; `ECS1` and RSA SPKI keys verify `pbrules.bin`, `REMOTE_MODULE_LOAD` payloads, and `SELF_CHECK` responses. |
+| **`.data`** | `0x140313000..0x140363d00` | `0x50d00` | Security cookie (`0x140313188`), dynamic API pointer tables (`0x140307fe0`, `0x140304298`, `0x140317fe0`, `0x14031b5b0`), encrypted telemetry state | Initialized at boot by `0x1400c54e0`, `0x140165ea0`, `0x14021765f`; pointers stored masked and unmasked per-callsite via unique 64-bit `imul`/`xor` constants. |
+| **Section 6 (unnamed)** | `0x140371000..0x140378a00` | `0x7a00` | Cage trampoline helpers | Executable helper stubs bridging `.text` and Section 7. |
+| **Section 7 (unnamed)** | `0x140379000..0x142652000` | `0x22d9000` | `save_ctx` (`0x140379005`), `restore_ctx` (`0x14037912d`), Image B (`0x140379313..0x14046666d`, `4,041` `.pdata` funcs), `11,291` VM→native call gates, `r12` `0x1c0`-byte context cage | Protected by `r12` context virtualization + MBA arithmetic; contains `93` reachable hardware/CPU probes (`CPUID`, `RDTSC`, `RDMSR`, `INVD`, `VMCALL`, `DRx`). |
+| **`.pdata`** | `0x142652000..0x142663000` | `0x11000` | `5,545` `RUNTIME_FUNCTION` entries (`1,503` `.text` + `4,041` Image B) | Used by kernel SEH/unwind; also implicitly validates control-flow integrity. |
+
+#### B. `easyanticheat_x64.unpacked.dll` (`a.dll`, ImageBase `0x180000000`, `32,524,216` B) & `eac_usermode_<Random>.dll` (`b.dll`)
+
+| Memory Region | VA Span / Location | Size | Key Sub-Regions / Anchors | How EAC Checks It |
+| :--- | :--- | ---: | :--- | :--- |
+| **`a.dll` `.text`** | `0x180001000..0x1800e708a` | `0xe608a` | `DllMain` (`0x18002f359`), PEB `ntdll.dll` walker (`0x18001ae5a`), API resolver (`0x18001aae3`), exports `a` (`0xc56a7`), `b` (`0xc5702`), `c` (`0xc572e`), `d` (`0x208aa`), `e` (`0xc575a`) | `DllMain` maps a **clean copy of `ntdll.dll` from disk** (`ZwQueryVirtualMemory` → `ZwOpenFile` → `ZwCreateSection` → `ZwMapViewOfSection` → `ZwUnmapViewOfSection`) before creating a private heap (`RtlCreateHeap`). |
+| **`a.dll` `.rdata`** | `0x1800e8000..0x18010056c` | `0x1856c` | `659` strings (`launcher_error.*`, `setup_error.*`, `game_error.*`, pre-flight tool/BYOVD blacklist, TLS 1.2 cipher suites/curves, Oodle codecs) | Read-only configuration & error table. |
+| **`a.dll` `.data`** | `0x180101000..0x181e92070` | `0x1d91070` | ~29.3 MiB encrypted runtime state & Oodle/rule buffers | Decrypted on demand by caged handlers. |
+| **`a.dll` Section 6** | `0x181e99000..0x181f4b000` | `0xb2000` | `r12` context cage (`0x190`-byte frame shifted via `movups xmm0, [r12 + rcx]`) | Protects exports `a`, `b`, `c`, `e` against static analysis and inline hooking. |
+| **`b.dll` (Manual-Mapped)** | `VadPrivate` / unlinked exec region inside game process | ~24 MiB | **Zero IAT imports**, 5 ordinal-only exports, 7 worker threads (`scan`, `pipe`, `telemetry`, `integrity`, `input`, `capture`, `env`) | **`verify_own_integrity_first_tick()`** at `BeginSession` + **`integrity_worker`** (~2s jittered) hashes its own `.text` pages against expected digests; PE headers erased post-map. |
+| **`EasyAntiCheat_EOS.exe`** | `0x400000..0x5020d4` | ~1.04 MB | `.text` (`0x401000`), `.rdata` (`0x4b0000`: `Tpm` `0x4b17e6`, `AntiCheat.` `0x4b0a31`, `sdkevents` `0x4b08a9`, `eteventstream` `0x4b0958`), `.data` (`0x4d2000`) | Authenticode-signed by Epic; verified by `CRYPT32`/`WINTRUST` before `StartServiceW`. |
+| **Shared IPC Memory** | `Global\EasyAntiCheat_EOSBin` + Kernel Ring Buffer | Variable | `0x1020..0x1099` container (`{1,2,1,0x6C}`, `ctx+0x50` payload), `0x24F360..0x24F3AF` (`0x378` marker), `EOSEvent{Driver,Game,Module}` | Envelopes checked for magic/bounds (`0x80004..0x90006` error space); named pipe frames (`'EACP'`) authenticated with **AES-128/256-GCM** (16-byte tag + CRC32). |
+
+---
+
+### 11.2 Game Process Virtual Memory Regions (`FortniteClient-Win64-Shipping.exe`)
+
+```mermaid
+flowchart TD
+    SCAN["scan_worker (2s) / ViMm / integrity_worker (2s jittered)"] --> VAD_WALK["Walk EPROCESS.VadRoot (AddressCreationLock)"]
+    SCAN --> MOD_CHK["Verify Game .text + 10 System DLLs + PEB->Ldr"]
+    SCAN --> THR_CHK["Walk TEB / Stacks / .pdata Unwind / VEH / ApcState"]
+
+    VAD_WALK -->|"VadImageMap not in PEB->Ldr"| F_UNLINK["Flag 0x10xx: Unlinked / Manual-Mapped DLL"]
+    VAD_WALK -->|"VadPrivate + PAGE_EXECUTE*"| F_PRIV["Entropy > 7.5 or MZ/Stub -> Shellcode (0x10xx)"]
+    VAD_WALK -->|"RW at T -> RX at T+2s"| F_TRANS["Flag 0x10xx: Transient Executable Flip"]
+    VAD_WALK -->|"VadMapped + PAGE_EXECUTE*"| F_MAP["Flag 0x10xx: Mapped View Code Injection"]
+    VAD_WALK -->|"CoW Dirty / PAGE_NOACCESS"| F_COW["Check Phantom DLL Hollowing / Page-Enc"]
+
+    MOD_CHK -->|"16 KB .text Diff / IAT-EAT Re-Resolve"| F_HOOK["Flag 0x14xx (0x0030): Hook / Hollowing"]
+    THR_CHK -->|"Frame leaves module / Unwind fail / Non-signed VEH"| F_STK["Flag 0x11xx / 0x14xx: Call-Stack Spoof / VEH"]
+```
+
+| Memory Region | Exact Reference / Structure | How EAC Checks It | Flag / Telemetry |
+| :--- | :--- | :--- | :--- |
+| **`VadImageMap` (`SEC_IMAGE`)** | `EPROCESS.VadRoot` (`MMVAD` where `VadType == 2`), `Subsection -> ControlArea -> FilePointer` | 1. Kernel `ViMm` (`GET_VAD`) acquires `EPROCESS.AddressCreationLock` and walks the AVL tree.<br>2. Compares `[StartingVpn..EndingVpn]` against `PEB->Ldr` (`InLoadOrderModuleList`, `InMemoryOrderModuleList`, `InInitializationOrderModuleList`).<br>3. Missing from `Ldr` → **Unlinked / Manual-Mapped Image**.<br>4. Verifies `FileObject` still exists on disk and matches in-memory hash (catches **Doppelgänging / Herpaderping**). | `0x10xx` (`0x0021` VAD info + `0x0020` Module info) |
+| **`VadPrivate` (`MEM_PRIVATE`, Exec)** | `MMVAD` where `PrivateMemory == 1` and `Protection & (PAGE_EXECUTE \| RX \| RWX \| WCX)` | 1. Flags any executable private allocation not belonging to EAC's own JIT/agent.<br>2. Computes **Shannon entropy** over 64 KB blocks (`6.0–6.5` = normal code; `> 7.5` bits/byte = packed/encrypted cheat).<br>3. Scans for `MZ`/`PE` headers and `pbrules.bin` section `0x30` reflective-loader patterns.<br>4. **Transient-Exec Detector:** Diffs two VAD snapshots 2s apart; any region that flipped `RW` → `RX` is flagged. | `0x10xx` (`0x0021`) |
+| **`VadMapped` (`MEM_MAPPED`, Exec)** | `MMVAD` where `VadType == 0` (`SEC_COMMIT`/`SEC_RESERVE`) with `PAGE_EXECUTE*` | Catches `CreateFileMapping` + `NtMapViewOfSection` code injection lacking `SEC_IMAGE` signing metadata (`ImageInfo.Properties & 0x400 == 0`). | `0x10xx` (`0x0021`) |
+| **`PAGE_EXECUTE_WRITECOPY` (CoW) & `PAGE_NOACCESS`** | `MMVAD` protection + PTE `CopyOnWrite` / `Dirty` bits | Detects **Phantom DLL Hollowing** (legitimate `system32` `SEC_IMAGE` dirtied in-place) and monitors Fortnite's own `.text` `PAGE_NOACCESS` 500-page decryption trampoline (`KiUserExceptionDispatcher`). | `0x14xx` (`0x0030`) |
+| **Game & Overlay Module `.text`** | `FortniteClient-Win64-Shipping.exe`, `EOSSDK-Win64-Shipping.dll`, `graphics-hook64.dll` (OBS trampoline check) | `integrity_worker` (~2s jittered) hashes `.text` sections against `rules.bin` / session-init digests; catches **Process Hollowing**, inline hooks, and `graphics-hook64.dll + 0x42DC8` trampolines. | `0x14xx` (`IntegrityViolation`) |
+| **10 System DLL `.text` + IAT/EAT** | `ntdll.dll`, `kernel32.dll`, `kernelbase.dll`, `user32.dll`, `win32u.dll`, `d3d11.dll`, `d3d12.dll`, `dxgi.dll`, `gdi32.dll`, `gdi32full.dll` | 1. Compares in-memory `.text` (and first ~16 KB) against **bundled clean baselines** (bypassing `\KnownDlls` poisoning).<br>2. Re-resolves exports (`NtOpenProcess`, `NtReadVirtualMemory`, `LdrLoadDll`, `NtCreateFile`) and compares against IAT/EAT.<br>3. Verifies `ntdll!KiUserCallbackDispatcher` prologue bytes. | `0x14xx` (`0x0030`) |
+| **PEB & Process Heap** | `GS:[0x60]` (`PEB`), `PEB+0x02` (`BeingDebugged`), `PEB+0xBC` (`NtGlobalFlag`), `ProcessHeap.Flags/ForceFlags` | Continuous usermode anti-debug loop checks debug flags and cross-checks `PEB->Ldr` module list against `GET_MODULES` / `GET_VAD`. | `0x17xx` / `0x10xx` |
+| **VEH List (`LdrpVectorHandlerList`)** | Process global Vectored Exception Handler doubly-linked list in `ntdll.dll` `.data` | Walks every registered `AddVectoredExceptionHandler` entry and checks whether the decoded handler pointer resides inside a signed `VadImageMap` module (catches `PAGE_GUARD`/HWBP exception hooks). | `0x14xx` |
+| **Thread Stacks, `.pdata` Unwind & `ApcState`** | `RSP`/`RBP` frames, `.pdata` `RUNTIME_FUNCTION`, `ETHREAD.StartAddress`, `ETHREAD.Tcb.ApcState` | 1. `NtFf` (`PsSetCreateThreadNotifyRoutine`) + `thread_scanner` verify `ETHREAD.StartAddress` is inside a whitelisted `VadImageMap`.<br>2. `ApcState` queue walk catches queued Early Bird / Atom Bombing APCs.<br>3. `RtlCaptureStackBackTrace` unwind probes verify return addresses match valid `.pdata` prologues and do not leave the expected game module within `N` frames (catches return-address spoofers). | `0x11xx` / `0x14xx` |
+| **`KUSER_SHARED_DATA`** | `0x7FFE0000` (User R/O) / `0xFFFFF78000000000` (Kernel R/W) | Reads OS build (`+0x260..+0x26C`), `KdDebuggerEnabled` (`+0x2D4`), and system time/tick counters for pre-flight and timing baselines. | Pre-flight / `0x17xx` |
+
+---
+
+### 11.3 Kernel-Mode Memory Regions & CPU Privileged State (`EasyAntiCheat_EOS.sys`)
+
+| Memory Region | Exact Reference / Structure | How EAC Checks It | Flag / Telemetry |
+| :--- | :--- | :--- | :--- |
+| **Core OS Kernel Images** | `\SystemRoot\System32\ntoskrnl.exe` (`0x14030913c`), `securekernel.exe` (`0x14030915e`), `hvix64.exe` (`0x140309184`), `hvax64.exe` (`0x1403091a4`) | `NtFL` (`PsSetLoadImageNotifyRoutine`) + `SELF_CHECK` verify image paths, Authenticode/WHQL signatures, and `.text` integrity; triggers `error_kernel_modified` if patched. | `0x15xx` / `error_kernel_modified` |
+| **`PsLoadedModuleList` & `KLDR_DATA_TABLE_ENTRY`** | Kernel loaded driver list (`DRIVER_LIST` IOCTL) | Walks every loaded driver; verifies backing `.sys` exists on disk (`error_deleted_driver`), checks PE header validity, Authenticode cert thumbprint, `pbrules.bin` (`0x30..0x32`), and **WDAC Vulnerable Driver Blocklist** (`RTCore64.sys`, `iqvw64e.sys` `\Device\Nal`, `DBUTIL_2_3.sys`, etc.). | `0x15xx` (`0x0050`) |
+| **`MmUnloadedDrivers` & `PiDDBCacheTable`** | Kernel unloaded-driver ring buffer & PnP driver cache | Scans for recently unloaded BYOVD loaders (`kdmapper`, `drvmap`, `iqvw64e.sys`) that wiped themselves after manual-mapping a cheat driver. | `0x15xx` (`0x0050`) |
+| **Kernel Pool (`BigPoolTable` / NonPagedPool)** | Large executable kernel pool allocations (`ExAllocatePool*`) | Identifies executable kernel allocations not backed by any entry in `PsLoadedModuleList` (manual-mapped kernel cheats). | `0x15xx` |
+| **Kernel Callback Arrays (`CALLBACK_DUMP`)** | `nt!PspCreateProcessNotifyRoutine`, `PspCreateThreadNotifyRoutine`, `PspLoadImageNotifyRoutine`, `Ob*` & `Cm*` callback lists | Walks all registered kernel callbacks; checks whether each callback function pointer falls inside a signed module in `PsLoadedModuleList`. Any pointer in unbacked pool → manual-mapped rootkit. | `0x15xx` (`0x00A0`) |
+| **Device & Driver Dispatch Stacks** | `\Driver\MouseClass` (`mouclass.sys`/`mouhid.sys`), `\Driver\stornvme`, `\Driver\disk`, `\Driver\storport` | Walks `DriverObject->MajorFunction[]` and `DeviceObject->AttachedDevice` chain; verifies dispatch pointers reside inside signed driver `.text` bounds (catches input filters & disk-serial spoofers). | `0x1Axx` (`0x0090`) / `0x1Cxx` |
+| **Paging Structures (`CR3` / PML4 / PTEs)** | `CR0` (`WP`), `CR3` (`DirectoryTableBase`), `CR4` (`SMEP`/`SMAP`/`VMXE`), `64` `.text` + `5` Sec7 `MOV CRx` | Verifies `CR0`/`CR4` security bits and `EPROCESS.DirectoryTableBase`; Bugcheck Reason 2 handler computes paging self-map base, inspects present/large-page PTEs, reloads `CR3`, and walks 4 KiB pages. | `0x15xx` / `0x18xx` |
+| **IDT & GDT (`IDTR` / `GDTR`)** | `SIDT` / `SGDT` (`22` `.text` + `127` Sec7 hits), `SLDT` / `STR` | Reads `IDTR`/`GDTR` base and limit; verifies interrupt/descriptor tables reside within `ntoskrnl.exe` / `hal.dll` and haven't been hooked or shadowed. | `0x18xx` |
+| **Debug Registers (`DR0..DR7`)** | `MOV reg, DRx` (`12` `.text` + `1,259` Sec7 hits) + `GetThreadContext` | Sweeps kernel and user thread contexts for active hardware breakpoints (`Dr0..Dr3 != 0`). | `0x17xx` |
+| **Model-Specific Registers (MSRs)** | `RDMSR` / `WRMSR` (`24` `.text` + `150` Sec7 hits) | Reads `IA32_FEATURE_CONTROL` (`0x3A`), `IA32_TSC_ADJUST` (`0x3B`), `IA32_DEBUGCTL` (`0x1D9`, LBR/Intel PT), `IA32_LSTAR` (`0xC0000082`), `VM_CR` (`0xC0010114`), `HV_X64_MSR_*`. | `0x18xx` / `0x14xx` |
+
+---
+
+### 11.4 Physical, Firmware, PCIe & GPU Memory Regions
+
+| Memory / Hardware Region | Exact Reference / Access Path | How EAC Checks It | Flag / Telemetry |
+| :--- | :--- | :--- | :--- |
+| **Physical SMBIOS Table (`RSMB`)** | `MmMapIoSpace` (physical memory) + `ExpQuerySystemFirmwareTable` + `GetSystemFirmwareTable('RSMB')` | `SmBf`/`SmMm`/`SmMs` + `env_worker` (~30s) compare live physical SMBIOS against cached boot copy and `pbrules.bin` `0x70`/`0x71` filler blocklist (`"To be filled by O.E.M."`, `"Default string"`). | `0x1Cxx` (`0x0080`) |
+| **ACPI Tables (34 Tables)** | `XSDT` / `RSDT` root pointers → `DSDT`, `SSDT`, `DMAR`, `IVRS`, `MCFG`, `BGRT`, `TPM2`, `SLIC`, `MSDM`, `FPDT`, `OEM1..4`, `WSMT`, etc. | Walks ACPI OEM IDs/Table IDs for firmware fingerprinting; parses `DMAR` (VT-d) and `IVRS` (AMD-Vi) for Kernel DMA Protection / IOMMU enforcement. | `0x1Cxx` (`0x0080`) |
+| **PCIe ECAM Config Space (`MCFG`)** | `4,096` bytes per BDF via ACPI `MCFG` MMIO, `HalGetBusDataByOffset`, `\Driver\pci` `IRP_MN_READ_CONFIG` (**0** `0xCF8/0xCFC` scans) | `Devi` audits Command Reg bit 2 (`Bus Master Enable`), VID/DID/Subsys (`0x00..0x2E`), Cap List (`0x34`, MSI-X), BARs (`0x10..0x24`), Master-Abort (`0xFFFFFFFF` vs `0x00000000`), and **Extended Cap `0x0003` (DSN / EUI-64)** for DMA cards & permanent MACs. | `0x1Cxx` / DMA Flag |
+| **TPM 2.0 NV / PCRs / WBCL** | `tbs.dll` / `tbs.sys` (`TPM2_GetCapability` / `TPM2_ReadPublic` @ `0x810eac00`), `PCR[0..8]`, `WBCLColdboot` | Captures hardware-fused EK/AIK nonce-signed quotes (`EacQuoteKey`) validated by MS/Vendor PKI; checks `PCR[7]` (Secure Boot `DB/DBX/KEK/PK`) and `PCR[8]` (`winload.efi`) for UEFI bootkit drift. | `0x1Cxx` (`0x0080`) |
+| **NVMe / Storage / NTFS `$MFT`** | Direct non-cached `IOCTL_STORAGE_QUERY_PROPERTY` & `IOCTL_STORAGE_PROTOCOL_COMMAND` (`EUI64`, `NGUID`, `NQN`), `$MFT` entry 0, GPT GUIDs | Bypasses Windows storage cache on every 30s `env_worker` tick and cross-checks WMI vs direct `\Driver\stornvme`/`\Driver\disk` IOCTLs. | `0x1Cxx` (`0x0080`) |
+| **GPU Framebuffer & Swapchains** | `IDXGIOutputDuplication`, `Windows.Graphics.Capture`, `NvAPI_GetProcessList`, D3D11/D3D12 swapchains | `capture_worker` grabs composited frames (`0x0060`) for server Vision ML (ESP/crosshairs); checks ownerless D3D swapchains (`0x0040`) and sibling CUDA/compute GPU processes. | `0x13xx` / `0x1Bxx` |
+| **Hypervisor EPT/NPT & SMRAM** | Host EPT/NPT read-vs-execute split pages; Ring `-2` `SMRAM` | Not directly readable from Ring-0; EAC probes indirectly via `93` Ring-0 CPU/MSR/VM instructions (`CPUID`, `RDTSC`, `INVD`, `VMCALL`, `IA32_TSC_ADJUST`, `APIC` topology) and `PCR[0..1]`/`PCR[7]` firmware drift. | `0x18xx` (`0x0030`) |
