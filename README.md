@@ -1,5 +1,8 @@
 # Easy Anti-Cheat (EOS / Fortnite `prod-fn`) — Reverse Engineering & Architecture Analysis
 
+### Many thanks to Gemini 4 Hydrogen!
+
+
 > **Comprehensive technical teardown** of Fortnite's **Easy Anti-Cheat (Epic Online Services Edition)** stack — covering the usermode service, chain-ciphered runtime module (`easyanticheat_x64.eac`), EOS SDK C-ABI, `r12`-caged kernel driver (`EasyAntiCheat_EOS.sys` v3.2.0), ring-0 callbacks, hardware/DMA/HWID telemetry, and the **complete detection catalog & execution flows**.
 
 ---
