@@ -1,6 +1,6 @@
 # Easy Anti-Cheat (EOS / Fortnite `prod-fn`) — Reverse Engineering & Architecture Analysis
 
-> **Comprehensive technical teardown** of Fortnite's **Easy Anti-Cheat (Epic Online Services Edition)** stack — covering the usermode service, chain-ciphered runtime module (`easyanticheat_x64.eac`), EOS SDK C-ABI, `r12`-caged kernel driver (`EasyAntiCheat_EOS.sys` v3.2.0), ring-0 callbacks, and hardware/DMA/HWID telemetry.
+> **Comprehensive technical teardown** of Fortnite's **Easy Anti-Cheat (Epic Online Services Edition)** stack — covering the usermode service, chain-ciphered runtime module (`easyanticheat_x64.eac`), EOS SDK C-ABI, `r12`-caged kernel driver (`EasyAntiCheat_EOS.sys` v3.2.0), ring-0 callbacks, hardware/DMA/HWID telemetry, and the **complete detection catalog & execution flows**.
 
 ---
 
@@ -51,6 +51,20 @@ flowchart TB
 
 ---
 
+## Documentation Index
+
+| Document | Contents |
+| :--- | :--- |
+| **[docs/00_Sample_Inventory.md](docs/00_Sample_Inventory.md)** | Complete inventory, SHA-256 hashes, and disk layout of all captured `prod-fn` samples. |
+| **[docs/01_Boot_and_IPC_Architecture.md](docs/01_Boot_and_IPC_Architecture.md)** | Boot chain, `EasyAntiCheat_EOS.exe` service & TPM/CRYPT32 imports, `Global\EasyAntiCheat_*` IPC, `.eac` decryption. |
+| **[docs/02_Driver_Obfuscation_and_Devirt.md](docs/02_Driver_Obfuscation_and_Devirt.md)** | PE layout (`.text` + Image B + 34.8 MiB Section 7), `0x1c0`-byte `r12` context cage, SplitMix64 CFF, `0x1401bf566` resolver. |
+| **[docs/03_Kernel_Callbacks_and_Enforcement.md](docs/03_Kernel_Callbacks_and_Enforcement.md)** | Complete 45-tag manifest (`0x1402fe990`), `Ob`/`Ps`/`Cm`/`Flt` callbacks, `ETW-TI`, `ntoskrnl`/`hvix64` integrity, `ECS1` keys. |
+| **[docs/04_DMA_HWID_and_Hardware_Telemetry.md](docs/04_DMA_HWID_and_Hardware_Telemetry.md)** | Instruction-level hardware footprint (`CPUID`, `RDTSC`, `RDMSR`, `INVD`, `DRx`, `VMCALL`), PCIe `MCFG`, IOMMU, `UsbC`, HWID. |
+| **[docs/05_Usermode_Agent_EOS_and_Protocol.md](docs/05_Usermode_Agent_EOS_and_Protocol.md)** | All 57 `EOSSDK` Anti-Cheat exports, unpacked `easyanticheat_x64.unpacked.dll` internals, embedded TLS, `SELF_CHECK` & heartbeat. |
+| **[docs/06_Complete_Detection_Catalog_and_Flows.md](docs/06_Complete_Detection_Catalog_and_Flows.md)** | **Master catalog of every EAC check, detection, telemetry tag (`0x10xx..0x1Dxx`), `pbrules.bin` rule, and Mermaid execution flow.** |
+
+---
+
 ## Key Technical Findings
 
 | Layer | Target / Artifact | Key Findings |
@@ -68,44 +82,28 @@ flowchart TB
 
 ```text
 .
-├── README.md                              # This overview
-├── docs/                                  # In-depth technical reports & Mermaid diagrams
-│   ├── EAC_Master_Overview.md             # Master index & full architecture diagram
-│   ├── 01_Boot_and_IPC_Architecture.md    # Boot flow, Service, TPM, IPC & .eac unpacking
-│   ├── 02_Driver_Obfuscation_and_Devirt.md# PE split, r12 context cage, SplitMix64 & devirt
-│   ├── 03_Kernel_Callbacks_and_Enforcement.md # 45-tag manifest, Ob/Ps/Cm/Flt callbacks, ECDSA
+├── README.md                                  # Repository overview & quickstart
+├── docs/                                      # Structured technical chapters
+│   ├── README.md                              # Docs master index & architecture
+│   ├── 00_Sample_Inventory.md                 # Target sample hashes & disk layout
+│   ├── 01_Boot_and_IPC_Architecture.md        # Boot flow, Service, TPM, IPC & .eac unpacking
+│   ├── 02_Driver_Obfuscation_and_Devirt.md    # PE split, r12 context cage, SplitMix64 & devirt
+│   ├── 03_Kernel_Callbacks_and_Enforcement.md # 45-tag manifest, Ob/Ps/Cm/Flt/ETW-TI, ECDSA
 │   ├── 04_DMA_HWID_and_Hardware_Telemetry.md  # PCIe MCFG, IOMMU, UsbC/kmbox, Hypervisor, HWID
 │   ├── 05_Usermode_Agent_EOS_and_Protocol.md  # EOSSDK 57 exports, unpacked DLL & heartbeat
-│   ├── driver_analysis.md                 # Initial Unicorn trace & structural metrics
-│   └── SAMPLE_INDEX.md                    # Complete sample inventory & metadata
-├── scripts/                               # Python static analysis, unpacking & Unicorn scripts
-│   ├── unpack_eac.py                      # Chain-cipher decryptor for easyanticheat_x64.eac
-│   ├── inspect_unpacked_eac.py            # PE/section/export/string analyzer for unpacked DLL
-│   ├── deep_inspect_usermode.py           # Disassembles exports a..e, service diff, EOSSDK
-│   ├── analyze_driver.py                  # Driver PE/sections/.pdata/cage scanner
-│   ├── devirt_trace.py / fast_trace.py    # Unicorn Engine DriverEntry emulator
-│   ├── extract_tables.py                  # Extracts module manifest, CFF funcs, ECDSA/RSA OIDs
-│   ├── resolve_apis.py                    # Kernel export indexer & 0x1401bf566 site scanner
-│   ├── devirt_lift.py                     # Disassembles resolver, save_ctx & hardware opcodes
-│   ├── deep_driver_and_sdk.py             # restore_ctx, ECS1 keys, manifest xrefs & EOSSDK ABI
-│   └── extract_ipc_strings.py             # IPC named objects, registry keys & telemetry URLs
-└── samples/                               # Configs, certs, logs & metadata (binaries gitignored)
-    ├── 01_Service_and_Driver/             # service.log (+ local .exe/.sys)
-    ├── 02_Game_Launchers_and_SDK/         # FortniteBootstrapper.ini (+ local .exe/.dll)
-    ├── 03_Game_EasyAntiCheat_Folder/      # Settings.json, Certificates, Licenses, Localization
-    ├── 04_Cached_Runtime_Module_prod-fn/  # anticheatlauncher.log, .metadata (+ local .eac/.bin)
-    └── Unpacked_EAC/                      # Local unpacked DLL output (gitignored)
+│   └── 06_Complete_Detection_Catalog_and_Flows.md # Exhaustive detection catalog & flowcharts
+├── scripts/                                   # Organized Python analysis tooling
+│   ├── unpacking/                             # .eac decryptor & usermode DLL inspectors
+│   ├── static/                                # PE/table/resolver/devirtualization scanners
+│   ├── emulation/                             # Unicorn Engine DriverEntry & export tracers
+│   └── output/                                # Extracted string dumps (unpacked_dll_strings.txt)
+└── samples/                                   # Configs, certs, logs & metadata (binaries gitignored)
+    ├── 01_Service_and_Driver/
+    ├── 02_Game_Launchers_and_SDK/
+    ├── 03_Game_EasyAntiCheat_Folder/
+    ├── 04_Cached_Runtime_Module_prod-fn/
+    └── Unpacked_EAC/
 ```
-
----
-
-## Documentation Guide
-
-1. Start with **[01_Boot_and_IPC_Architecture.md](docs/01_Boot_and_IPC_Architecture.md)** for the full startup sequence, TPM attestation, named events/shared memory, and `easyanticheat_x64.eac` decryption.
-2. Read **[02_Driver_Obfuscation_and_Devirt.md](docs/02_Driver_Obfuscation_and_Devirt.md)** for the `0x1c0`-byte `r12` context cage layout, Image B split, and dynamic API resolution.
-3. Read **[03_Kernel_Callbacks_and_Enforcement.md](docs/03_Kernel_Callbacks_and_Enforcement.md)** for the 45 kernel subsystem tags (`0x1402fe990`), handle stripping, and self-integrity checks.
-4. Read **[04_DMA_HWID_and_Hardware_Telemetry.md](docs/04_DMA_HWID_and_Hardware_Telemetry.md)** for PCIe DMA, IOMMU/VT-d, `UsbC`/HID, hypervisor timing, and HWID vectors.
-5. Read **[05_Usermode_Agent_EOS_and_Protocol.md](docs/05_Usermode_Agent_EOS_and_Protocol.md)** for the `EOSSDK` ABI and `SELF_CHECK` heartbeat protocol.
 
 ---
 
@@ -117,21 +115,21 @@ pip install pefile capstone unicorn
 ```
 
 ### Run Scripts
-Place your local Fortnite / EAC-EOS binaries into `samples/` (see [docs/SAMPLE_INDEX.md](docs/SAMPLE_INDEX.md)), then run:
+Place your local Fortnite / EAC-EOS binaries into `samples/` (see [docs/00_Sample_Inventory.md](docs/00_Sample_Inventory.md)), then run:
 
 ```bash
 # 1. Decrypt easyanticheat_x64.eac -> samples/Unpacked_EAC/easyanticheat_x64.unpacked.dll
-python scripts/unpack_eac.py
+python scripts/unpacking/unpack_eac.py
 
 # 2. Inspect unpacked usermode DLL & EOSSDK exports
-python scripts/inspect_unpacked_eac.py
-python scripts/deep_inspect_usermode.py
+python scripts/unpacking/inspect_unpacked_eac.py
+python scripts/unpacking/deep_inspect_usermode.py
 
 # 3. Analyze EasyAntiCheat_EOS.sys structure, tables, & Unicorn DriverEntry trace
-python scripts/analyze_driver.py
-python scripts/extract_tables.py
-python scripts/devirt_lift.py
-python scripts/fast_trace.py
+python scripts/static/analyze_driver.py
+python scripts/static/extract_tables.py
+python scripts/static/devirt_lift.py
+python scripts/emulation/fast_trace.py
 ```
 
 ---
