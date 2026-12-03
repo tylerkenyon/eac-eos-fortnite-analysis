@@ -18,3 +18,16 @@
 - Rehashed all 2,376 baseline entries after writing. Every digest matched, with the original root README checked at its archived path. Historical chapters, samples, tools and scripts retain their original bytes.
 - Repeated the configuration, runtime sidecar, derivative identity and SDK export checks. The full manifest, chronology and claim-level sources remain available in the [artifact index](ARTIFACT_INDEX.md) and [evidence index](EVIDENCE_INDEX.md).
 - Open evidence questions are recorded in [research limitations](RESEARCH_LIMITATIONS.md). The dated session lacks a matched game or service/driver trace, private telemetry and verifier records. Historical emulation remains unreproduced in this review.
+
+## Binary-backed chapter revision
+
+- Started a second pass in the original numbered chapter style. The local workspace has both DLLs, the original x64 driver, the service and launcher images, and their saved derivatives. The separately added `Unpacked_EAC.7z` is outside the December 3 baseline.
+- Initial work covers fresh PE directory/section measurements, static SDK and runtime entry analysis, original/derived driver comparison, and observed setup/launch chronology. Chapter diagrams will identify static relationships, recorded events and public contracts.
+
+### Binary research verification
+
+- Completed eight numbered chapters in the original 00–06 sequence, with a separate SDK chapter, and added six evidence records for the new measurements.
+- Inspected both DLLs directly. Disassembled eight representative SDK wrappers and traced runtime service-state handling, the guarded mapping and cleanup paths, and the diagnostic key that corresponds to launch status 301.
+- Cross-checked all ten measured PE digests with the baseline, repeated the SDK export and x86 import-reference checks, and verified the original and derivative driver checksums and byte difference. Streamed and hashed all four archive members against the local extracted copies.
+- The saved PE dataset exactly reproduced from the new read-only tool. All 29 Mermaid diagrams parsed, and 520 local links and anchors resolved across 64 Markdown pages.
+- The evidence confirms static structure and selected code paths. The recorded game session still lacks an attributable loaded-module digest, a full runtime trace, and private policy or verifier records.

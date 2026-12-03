@@ -1,5 +1,7 @@
 # Windows user-mode components
 
+For the fresh disassembly and resource lifecycle, see [Chapter 05](../chapters/05_User_Mode_Runtime.md). The measured setup and SCM relationships are in [Chapter 01](../chapters/01_Boot_Service_and_Windows_Boundaries.md).
+
 The Fortnite collection contains four distinct user-mode roles with different evidence and version identifiers. Installation and repair maintain service state. The service can participate in Windows service control. Protected launch uses title configuration and a separately delivered module. The [EOS SDK](../05-eos-sdk/README.md) exposes a game-facing API and has its own build identity.
 
 | Component | Evidence scope | Reference |

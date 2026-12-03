@@ -1,5 +1,7 @@
 # EOS SDK anti-cheat interfaces
 
+The [binary chapter](../chapters/05a_EOS_SDK_DLL.md) verifies export targets and decodes representative public wrappers in the local DLL.
+
 The local `EOSSDK-Win64-Shipping.dll` is an AMD64 DLL with fixed file version `1.20.4310.0` and product-version string `1.20.4310.0-59613098@Fortnite`. Its 1,086 named exports include 27 client and 28 server functions beginning with `EOS_AntiCheat`. Two platform interface accessors bring the anti-cheat-related total to 57 under the broader definition. [E07](../14-evidence-register/README.md#e07).
 
 ## Developer-facing boundary

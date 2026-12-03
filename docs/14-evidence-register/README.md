@@ -20,6 +20,12 @@ The register covers claims made in the current reference. IDs remain stable as e
 | [E14](#e14) | Package trust role | Hypothetical |
 | [E15](#e15) | Fortnite tournament eligibility | Verified |
 | [E16](#e16) | Player-visible boot and attestation validation | Verified |
+| [E17](#e17) | Runtime service and mapping code | Verified |
+| [E18](#e18) | Runtime diagnostic correlation | Corroborated |
+| [E19](#e19) | SDK public entry and wrapper control flow | Verified |
+| [E20](#e20) | Driver derivative mutation and checksum | Verified |
+| [E21](#e21) | x86 service and TPM import references | Verified |
+| [E22](#e22) | Archive member identity | Verified |
 
 ## E01
 
@@ -212,3 +218,75 @@ The register covers claims made in the current reference. IDs remain stable as e
 - **Source and corroboration** — [Epic boot-validation support](https://www.epicgames.com/help/c-34254770/c-38015632/a17540496). The tournament requirements provide supporting product context.
 - **Limits** — The support material does not identify the verifier, submitted data or executing EAC component.
 - **Related documentation** — [Platform integrity](../06-security-mechanisms/platform-integrity/README.md) and [TPM attestation](../07-hardware-architecture/tpm-attestation.md).
+
+## E17
+
+**Runtime service and mapping code**
+
+- **Category** — Static native code and resource lifecycle.
+- **Component and build** — Derived runtime SHA-256 prefix `c88e0df5cbc8ce30`.
+- **Confidence** — Verified.
+- **Claim** — Decoded code checks service, process and event API outcomes. A guarded mapping sequence passes the returned mapping handle to the view API. A separate release sequence unmaps and closes resources from corresponding state fields.
+- **Source and corroboration** — [Runtime DLL disassembly](../chapters/05_User_Mode_Runtime.md), parsed imports and x64 exception ranges.
+- **Limits** — Reference and argument relationships establish local code behavior. Session reachability, mapping contents and peer identity remain unresolved.
+- **Related documentation** — [Setup and Windows boundaries](../chapters/01_Boot_Service_and_Windows_Boundaries.md).
+
+## E18
+
+**Runtime diagnostic correlation**
+
+- **Category** — Native diagnostic reference, resource lookup and launch record.
+- **Component and build** — Derived runtime, Fortnite English locale and 2026-11-18 bootstrapper 2.0.0.
+- **Confidence** — Corroborated.
+- **Claim** — The derived DLL supplies the load-success key to a call. The English bundle resolves it to the success text printed with bootstrapper result 301.
+- **Source and corroboration** — [Diagnostic case study](../chapters/05_User_Mode_Runtime.md#6-diagnostic-selection-localization-and-reported-status), [English localisation](../../samples/03_Game_EasyAntiCheat_Folder/Localization/en_us.cfg), [launcher log](../../samples/04_Cached_Runtime_Module_prod-fn/anticheatlauncher.log).
+- **Limits** — The log does not record a loaded-module digest or resolve the downstream call destination.
+- **Related documentation** — [Diagnostics and integrity](../chapters/06_Diagnostics_Integrity_and_Confidence.md).
+
+## E19
+
+**SDK public entry and wrapper control flow**
+
+- **Category** — Public ABI and bounded native disassembly.
+- **Component and build** — EOSSDK 1.20.4310.0, SHA-256 prefix `9c9c7ef7e6cf0006`.
+- **Confidence** — Verified.
+- **Claim** — All 57 anti-cheat-related export entries are non-forwarded and match x64 runtime-function starts. Four public session APIs share the measured two-check and indirect-dispatch wrapper shape.
+- **Source and corroboration** — [SDK disassembly](../chapters/05a_EOS_SDK_DLL.md), parsed export and exception tables.
+- **Limits** — The wrappers do not identify Fortnite call history or private semantics behind indirect destinations.
+- **Related documentation** — [SDK interface overview](../05-eos-sdk/README.md).
+
+## E20
+
+**Driver derivative mutation and checksum**
+
+- **Category** — Original-to-derived byte comparison.
+- **Component and build** — Driver 3.2.0.0 and local transformed copy.
+- **Confidence** — Verified.
+- **Claim** — All 123,165 changed bytes are in one executable section. The 5,545 exception records and encoded certificate table are unchanged. The derivative's recomputed PE checksum differs from the retained header checksum.
+- **Source and corroboration** — [Driver image comparison](../chapters/02_Driver_Image_and_Derivative.md), SHA-256 baseline and PE tables.
+- **Limits** — Retained certificate data and PE checksums do not establish signature trust or behavior after transformation.
+- **Related documentation** — [Kernel integration](../chapters/03_Kernel_Integration.md).
+
+## E21
+
+**x86 service and TPM import references**
+
+- **Category** — Encoded Windows interface reference candidates.
+- **Component and build** — Service 1.5.9.0, backup 1.5.8.0 and setup 1.5.3.0.
+- **Confidence** — Verified.
+- **Claim** — The three images share an identical set of 245 ordinary import symbols and repeat SCM call patterns. Five TPM import thunks each have a relative-call candidate, with two for context close.
+- **Source and corroboration** — [Boot and service](../chapters/01_Boot_Service_and_Windows_Boundaries.md), [hardware and attestation](../chapters/04_Hardware_Platform_and_Attestation.md), [PE measurement](../chapters/pe-measurements.json).
+- **Limits** — Static counts do not prove exhaustive call-site recovery or show a TPM command, executed branch or attestation result.
+- **Related documentation** — [Fortnite platform integrity](../06-security-mechanisms/platform-integrity/README.md).
+
+## E22
+
+**Archive member identity**
+
+- **Category** — Artifact copy and lineage.
+- **Component and build** — Four archived driver and runtime derivative files.
+- **Confidence** — Verified.
+- **Claim** — Each streamed member from the local `Unpacked_EAC.7z` has the same SHA-256 as its unpacked workspace counterpart.
+- **Source and corroboration** — [Archive comparison](../chapters/00_Sample_Inventory_and_Lineage.md), [baseline manifest](../13-artifact-analysis/baseline-sha256.tsv).
+- **Limits** — The copies share analysis provenance and establish byte identity.
+- **Related documentation** — [Artifact analysis](../13-artifact-analysis/README.md).

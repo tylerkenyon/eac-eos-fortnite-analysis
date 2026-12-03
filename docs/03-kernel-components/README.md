@@ -1,5 +1,7 @@
 # Windows kernel component
 
+The [image and derivative comparison](../chapters/02_Driver_Image_and_Derivative.md) and [kernel integration](../chapters/03_Kernel_Integration.md) give the fresh section, unwind and driver entry analysis.
+
 `EasyAntiCheat_EOS.sys` is the kernel-mode image in the Fortnite sample collection. This chapter covers its binary identity, Windows integration, and the evidence for its initialization boundary. The [Windows service](../04-user-mode-components/windows-service.md) has a distinct user-mode lifecycle. The [evidence register](../14-evidence-register/README.md) links observations to artifacts.
 
 ## Binary identity

@@ -1,0 +1,1767 @@
+{
+  "pefile": "2024.8.26",
+  "components": [
+    {
+      "file": "samples/01_Service_and_Driver/EasyAntiCheat_EOS.exe",
+      "bytes": 1041336,
+      "sha256": "0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9",
+      "machine": "0x14c",
+      "subsystem": 3,
+      "coff_timestamp": 1788963648,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 716800,
+          "virtual_bytes": 716380,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 135680,
+          "virtual_bytes": 135412,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 7168,
+          "virtual_bytes": 14568,
+          "permissions": "RW"
+        },
+        {
+          "name": ".fptable",
+          "raw_bytes": 512,
+          "virtual_bytes": 128,
+          "permissions": "RW"
+        },
+        {
+          "name": ".tls",
+          "raw_bytes": 512,
+          "virtual_bytes": 9,
+          "permissions": "RW"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 139776,
+          "virtual_bytes": 139736,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 29184,
+          "virtual_bytes": 28884,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 200,
+        "RESOURCE": 139736,
+        "SECURITY": 10680,
+        "BASERELOC": 28884,
+        "DEBUG": 28,
+        "TLS": 24,
+        "LOAD_CONFIG": 192,
+        "IAT": 1016
+      },
+      "ordinary_imports": {
+        "kernel32.dll": 149,
+        "shell32.dll": 4,
+        "advapi32.dll": 39,
+        "ncrypt.dll": 4,
+        "version.dll": 3,
+        "ole32.dll": 1,
+        "ws2_32.dll": 25,
+        "crypt32.dll": 15,
+        "tbs.dll": 5
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {
+        "ControlService": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "CreateServiceW": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "DeleteService": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "OpenSCManagerW": {
+          "absolute_indirect_call_encodings": 5,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "OpenServiceW": {
+          "absolute_indirect_call_encodings": 3,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "QueryServiceStatus": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "RegisterServiceCtrlHandlerExW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "SetServiceStatus": {
+          "absolute_indirect_call_encodings": 4,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "StartServiceCtrlDispatcherW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "StartServiceW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "Tbsi_Context_Create": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsi_GetDeviceInfo": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsip_Cancel_Commands": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsip_Context_Close": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 2
+        },
+        "Tbsip_Submit_Command": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        }
+      },
+      "selected_ordinary_imports": {
+        "service": [
+          "ControlService",
+          "CreateServiceW",
+          "DeleteService",
+          "OpenSCManagerW",
+          "OpenServiceW",
+          "QueryServiceStatus",
+          "RegisterServiceCtrlHandlerExW",
+          "SetServiceStatus",
+          "StartServiceCtrlDispatcherW",
+          "StartServiceW"
+        ],
+        "process": [
+          "GetExitCodeProcess",
+          "OpenProcess",
+          "OpenProcessToken",
+          "ShellExecuteExW"
+        ],
+        "module": [
+          "FreeLibrary",
+          "FreeLibraryAndExitThread",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetProcAddress",
+          "LoadLibraryA",
+          "LoadLibraryExW",
+          "LoadLibraryW"
+        ],
+        "trust": [
+          "CertGetCertificateChain",
+          "CryptQueryObject"
+        ],
+        "tpm": [
+          "Tbsi_Context_Create",
+          "Tbsi_GetDeviceInfo",
+          "Tbsip_Cancel_Commands",
+          "Tbsip_Context_Close",
+          "Tbsip_Submit_Command"
+        ],
+        "network": [
+          "connect",
+          "getaddrinfo"
+        ]
+      },
+      "parsed_x64_runtime_function_rows": 0,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/01_Service_and_Driver/EasyAntiCheat_EOS.exe.bak",
+      "bytes": 1039800,
+      "sha256": "b289b022c438cbf6b8729585eb66c247567336522e72f64c968346c95d4bf864",
+      "machine": "0x14c",
+      "subsystem": 3,
+      "coff_timestamp": 1780571891,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 715776,
+          "virtual_bytes": 715420,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 135168,
+          "virtual_bytes": 135140,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 7168,
+          "virtual_bytes": 14568,
+          "permissions": "RW"
+        },
+        {
+          "name": ".fptable",
+          "raw_bytes": 512,
+          "virtual_bytes": 128,
+          "permissions": "RW"
+        },
+        {
+          "name": ".tls",
+          "raw_bytes": 512,
+          "virtual_bytes": 9,
+          "permissions": "RW"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 139776,
+          "virtual_bytes": 139736,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 29184,
+          "virtual_bytes": 28848,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 200,
+        "RESOURCE": 139736,
+        "SECURITY": 10680,
+        "BASERELOC": 28848,
+        "DEBUG": 28,
+        "TLS": 24,
+        "LOAD_CONFIG": 192,
+        "IAT": 1016
+      },
+      "ordinary_imports": {
+        "kernel32.dll": 149,
+        "shell32.dll": 4,
+        "advapi32.dll": 39,
+        "ncrypt.dll": 4,
+        "version.dll": 3,
+        "ole32.dll": 1,
+        "ws2_32.dll": 25,
+        "crypt32.dll": 15,
+        "tbs.dll": 5
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {
+        "ControlService": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "CreateServiceW": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "DeleteService": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "OpenSCManagerW": {
+          "absolute_indirect_call_encodings": 5,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "OpenServiceW": {
+          "absolute_indirect_call_encodings": 3,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "QueryServiceStatus": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "RegisterServiceCtrlHandlerExW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "SetServiceStatus": {
+          "absolute_indirect_call_encodings": 4,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "StartServiceCtrlDispatcherW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "StartServiceW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "Tbsi_Context_Create": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsi_GetDeviceInfo": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsip_Cancel_Commands": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsip_Context_Close": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 2
+        },
+        "Tbsip_Submit_Command": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        }
+      },
+      "selected_ordinary_imports": {
+        "service": [
+          "ControlService",
+          "CreateServiceW",
+          "DeleteService",
+          "OpenSCManagerW",
+          "OpenServiceW",
+          "QueryServiceStatus",
+          "RegisterServiceCtrlHandlerExW",
+          "SetServiceStatus",
+          "StartServiceCtrlDispatcherW",
+          "StartServiceW"
+        ],
+        "process": [
+          "GetExitCodeProcess",
+          "OpenProcess",
+          "OpenProcessToken",
+          "ShellExecuteExW"
+        ],
+        "module": [
+          "FreeLibrary",
+          "FreeLibraryAndExitThread",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetProcAddress",
+          "LoadLibraryA",
+          "LoadLibraryExW",
+          "LoadLibraryW"
+        ],
+        "trust": [
+          "CertGetCertificateChain",
+          "CryptQueryObject"
+        ],
+        "tpm": [
+          "Tbsi_Context_Create",
+          "Tbsi_GetDeviceInfo",
+          "Tbsip_Cancel_Commands",
+          "Tbsip_Context_Close",
+          "Tbsip_Submit_Command"
+        ],
+        "network": [
+          "connect",
+          "getaddrinfo"
+        ]
+      },
+      "parsed_x64_runtime_function_rows": 0,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/01_Service_and_Driver/EasyAntiCheat_EOS.sys",
+      "bytes": 39930520,
+      "sha256": "70b07d9fb1e9d8a1b2b3eba16a79b317e5a0131a08b923fca31dd0dfebf59c9f",
+      "machine": "0x8664",
+      "subsystem": 1,
+      "coff_timestamp": 1794385516,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 2531328,
+          "virtual_bytes": 2531044,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 686592,
+          "virtual_bytes": 686372,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 8704,
+          "virtual_bytes": 331008,
+          "permissions": "RW"
+        },
+        {
+          "name": "",
+          "raw_bytes": 31744,
+          "virtual_bytes": 31716,
+          "permissions": "R"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 1024,
+          "virtual_bytes": 816,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 13312,
+          "virtual_bytes": 12840,
+          "permissions": "R"
+        },
+        {
+          "name": "",
+          "raw_bytes": 31232,
+          "virtual_bytes": 31232,
+          "permissions": "RX"
+        },
+        {
+          "name": "",
+          "raw_bytes": 36537856,
+          "virtual_bytes": 36540416,
+          "permissions": "RX"
+        },
+        {
+          "name": ".pdata",
+          "raw_bytes": 66560,
+          "virtual_bytes": 69632,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 40,
+        "RESOURCE": 816,
+        "EXCEPTION": 66540,
+        "SECURITY": 21144,
+        "BASERELOC": 12840,
+        "DEBUG": 56,
+        "LOAD_CONFIG": 320,
+        "IAT": 16
+      },
+      "ordinary_imports": {
+        "fltmgr.sys": 1
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {},
+      "selected_ordinary_imports": {
+        "service": [],
+        "process": [],
+        "module": [],
+        "trust": [],
+        "tpm": [],
+        "network": []
+      },
+      "parsed_x64_runtime_function_rows": 5545,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/02_Game_Launchers_and_SDK/EOSSDK-Win64-Shipping.dll",
+      "bytes": 47839632,
+      "sha256": "9c9c7ef7e6cf000651afb1fdaea4eb822cabaf70da2fe9896b3f812f015e7bc5",
+      "machine": "0x8664",
+      "subsystem": 3,
+      "coff_timestamp": 1792779917,
+      "dll_flag": true,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 27740672,
+          "virtual_bytes": 27740417,
+          "permissions": "RX"
+        },
+        {
+          "name": "malloc_h",
+          "raw_bytes": 2048,
+          "virtual_bytes": 2009,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rodata",
+          "raw_bytes": 2560,
+          "virtual_bytes": 2240,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 18782720,
+          "virtual_bytes": 18782514,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 169472,
+          "virtual_bytes": 1161096,
+          "permissions": "RW"
+        },
+        {
+          "name": ".pdata",
+          "raw_bytes": 968192,
+          "virtual_bytes": 968172,
+          "permissions": "R"
+        },
+        {
+          "name": ".eos",
+          "raw_bytes": 512,
+          "virtual_bytes": 164,
+          "permissions": "R"
+        },
+        {
+          "name": "_RDATA",
+          "raw_bytes": 9216,
+          "virtual_bytes": 8968,
+          "permissions": "R"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 27136,
+          "virtual_bytes": 26792,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 114688,
+          "virtual_bytes": 114372,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "EXPORT": 51512,
+        "IMPORT": 600,
+        "RESOURCE": 26792,
+        "EXCEPTION": 968172,
+        "SECURITY": 21392,
+        "BASERELOC": 114372,
+        "DEBUG": 84,
+        "TLS": 40,
+        "LOAD_CONFIG": 320,
+        "IAT": 4520,
+        "DELAY_IMPORT": 224
+      },
+      "ordinary_imports": {
+        "ws2_32.dll": 45,
+        "winmm.dll": 5,
+        "kernel32.dll": 154,
+        "user32.dll": 25,
+        "gdi32.dll": 3,
+        "advapi32.dll": 33,
+        "shell32.dll": 3,
+        "ole32.dll": 6,
+        "iphlpapi.dll": 1,
+        "crypt32.dll": 20,
+        "wintrust.dll": 3,
+        "winhttp.dll": 2,
+        "msvcp140.dll": 45,
+        "version.dll": 3,
+        "bcrypt.dll": 1,
+        "vcruntime140.dll": 16,
+        "vcruntime140_1.dll": 1,
+        "api-ms-win-crt-heap-l1-1-0.dll": 8,
+        "api-ms-win-crt-string-l1-1-0.dll": 30,
+        "api-ms-win-crt-convert-l1-1-0.dll": 16,
+        "api-ms-win-crt-math-l1-1-0.dll": 37,
+        "api-ms-win-crt-utility-l1-1-0.dll": 3,
+        "api-ms-win-crt-time-l1-1-0.dll": 10,
+        "api-ms-win-crt-stdio-l1-1-0.dll": 28,
+        "api-ms-win-crt-runtime-l1-1-0.dll": 25,
+        "api-ms-win-crt-environment-l1-1-0.dll": 1,
+        "api-ms-win-crt-filesystem-l1-1-0.dll": 7,
+        "api-ms-win-crt-conio-l1-1-0.dll": 1,
+        "api-ms-win-crt-multibyte-l1-1-0.dll": 4
+      },
+      "delay_imports": {
+        "dsound.dll": 5,
+        "xaudio2_9redist.dll": 1,
+        "mfplat.dll": 8,
+        "dxgi.dll": 2,
+        "d3d11.dll": 1,
+        "d3d12.dll": 1
+      },
+      "x86_import_reference_candidates": {},
+      "selected_ordinary_imports": {
+        "service": [],
+        "process": [
+          "CreateProcessW",
+          "GetExitCodeProcess",
+          "OpenProcessToken",
+          "ShellExecuteW"
+        ],
+        "module": [
+          "FreeLibrary",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetProcAddress",
+          "LoadLibraryA",
+          "LoadLibraryExA",
+          "LoadLibraryW"
+        ],
+        "trust": [
+          "CertGetCertificateChain",
+          "CryptQueryObject",
+          "WinVerifyTrust"
+        ],
+        "tpm": [],
+        "network": [
+          "WinHttpGetDefaultProxyConfiguration",
+          "WinHttpGetIEProxyConfigForCurrentUser",
+          "connect",
+          "getaddrinfo"
+        ]
+      },
+      "parsed_x64_runtime_function_rows": 80681,
+      "tls_callbacks": 2,
+      "export_module_name": "EOSSDK-Win64-Shipping.dll",
+      "named_exports": 1086,
+      "forwarded_exports": 0,
+      "selected_exports": [
+        {
+          "name": "EOS_AntiCheatClient_AddExternalIntegrityCatalog",
+          "ordinal": 27,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_AddNotifyClientIntegrityViolated",
+          "ordinal": 28,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_AddNotifyMessageToPeer",
+          "ordinal": 29,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_AddNotifyMessageToServer",
+          "ordinal": 30,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_AddNotifyPeerActionRequired",
+          "ordinal": 31,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_AddNotifyPeerAuthStatusChanged",
+          "ordinal": 32,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_BeginSession",
+          "ordinal": 33,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_EndSession",
+          "ordinal": 34,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_GetModuleBuildId",
+          "ordinal": 35,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_GetPersistentSetting",
+          "ordinal": 36,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_GetProtectMessageOutputLength",
+          "ordinal": 37,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_GetSystemConfig",
+          "ordinal": 38,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_GetSystemRequirementStatus",
+          "ordinal": 39,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_PollStatus",
+          "ordinal": 40,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_ProtectMessage",
+          "ordinal": 41,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_ReceiveMessageFromPeer",
+          "ordinal": 42,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_ReceiveMessageFromServer",
+          "ordinal": 43,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_RegisterPeer",
+          "ordinal": 44,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_RemoveNotifyClientIntegrityViolated",
+          "ordinal": 45,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_RemoveNotifyMessageToPeer",
+          "ordinal": 46,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_RemoveNotifyMessageToServer",
+          "ordinal": 47,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_RemoveNotifyPeerActionRequired",
+          "ordinal": 48,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_RemoveNotifyPeerAuthStatusChanged",
+          "ordinal": 49,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_Reserved02",
+          "ordinal": 50,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_SetPersistentSetting",
+          "ordinal": 51,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_UnprotectMessage",
+          "ordinal": 52,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatClient_UnregisterPeer",
+          "ordinal": 53,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_AddNotifyClientActionRequired",
+          "ordinal": 54,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_AddNotifyClientAuthStatusChanged",
+          "ordinal": 55,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_AddNotifyMessageToClient",
+          "ordinal": 56,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_BeginSession",
+          "ordinal": 57,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_EndSession",
+          "ordinal": 58,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_GetProtectMessageOutputLength",
+          "ordinal": 59,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogEvent",
+          "ordinal": 60,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogGameRoundEnd",
+          "ordinal": 61,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogGameRoundStart",
+          "ordinal": 62,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogPlayerDespawn",
+          "ordinal": 63,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogPlayerRevive",
+          "ordinal": 64,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogPlayerSpawn",
+          "ordinal": 65,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogPlayerTakeDamage",
+          "ordinal": 66,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogPlayerTick",
+          "ordinal": 67,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogPlayerUseAbility",
+          "ordinal": 68,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_LogPlayerUseWeapon",
+          "ordinal": 69,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_ProtectMessage",
+          "ordinal": 70,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_ReceiveMessageFromClient",
+          "ordinal": 71,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_RegisterClient",
+          "ordinal": 72,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_RegisterEvent",
+          "ordinal": 73,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_RemoveNotifyClientActionRequired",
+          "ordinal": 74,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_RemoveNotifyClientAuthStatusChanged",
+          "ordinal": 75,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_RemoveNotifyMessageToClient",
+          "ordinal": 76,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_SetClientDetails",
+          "ordinal": 77,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_SetClientNetworkState",
+          "ordinal": 78,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_SetGameSessionId",
+          "ordinal": 79,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_UnprotectMessage",
+          "ordinal": 80,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_AntiCheatServer_UnregisterClient",
+          "ordinal": 81,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_Platform_GetAntiCheatClientInterface",
+          "ordinal": 634,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        },
+        {
+          "name": "EOS_Platform_GetAntiCheatServerInterface",
+          "ordinal": 635,
+          "section": ".text",
+          "x64_runtime_function_start": true
+        }
+      ]
+    },
+    {
+      "file": "samples/02_Game_Launchers_and_SDK/FortniteBootstrapper.exe",
+      "bytes": 3155896,
+      "sha256": "d07244b6e6862949c31d472e00209419f91fc2ebde518df77a9d80ce1cb41c49",
+      "machine": "0x8664",
+      "subsystem": 2,
+      "coff_timestamp": 1777483664,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 2155520,
+          "virtual_bytes": 2155440,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 780288,
+          "virtual_bytes": 780208,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 31744,
+          "virtual_bytes": 52884,
+          "permissions": "RW"
+        },
+        {
+          "name": ".pdata",
+          "raw_bytes": 103936,
+          "virtual_bytes": 103632,
+          "permissions": "R"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 43008,
+          "virtual_bytes": 42632,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 29696,
+          "virtual_bytes": 29284,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 180,
+        "RESOURCE": 42632,
+        "EXCEPTION": 103632,
+        "SECURITY": 10680,
+        "BASERELOC": 29284,
+        "DEBUG": 84,
+        "TLS": 40,
+        "LOAD_CONFIG": 320,
+        "IAT": 2056
+      },
+      "ordinary_imports": {
+        "ws2_32.dll": 33,
+        "kernel32.dll": 163,
+        "advapi32.dll": 25,
+        "ole32.dll": 1,
+        "crypt32.dll": 21,
+        "imagehlp.dll": 2,
+        "bcrypt.dll": 1,
+        "user32.dll": 3
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {},
+      "selected_ordinary_imports": {
+        "service": [],
+        "process": [
+          "CreateProcessAsUserW",
+          "CreateProcessW",
+          "GetExitCodeProcess"
+        ],
+        "module": [
+          "FreeLibrary",
+          "FreeLibraryAndExitThread",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetProcAddress",
+          "LoadLibraryA",
+          "LoadLibraryExW",
+          "LoadLibraryW"
+        ],
+        "trust": [
+          "CertGetCertificateChain",
+          "CryptQueryObject"
+        ],
+        "tpm": [],
+        "network": [
+          "connect",
+          "getaddrinfo"
+        ]
+      },
+      "parsed_x64_runtime_function_rows": 8636,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/02_Game_Launchers_and_SDK/FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "bytes": 5210040,
+      "sha256": "70ab63c198397e4627c2c71f191455c07057cee9b63c3c99a4ebea916910150b",
+      "machine": "0x8664",
+      "subsystem": 2,
+      "coff_timestamp": 1793187194,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 3030528,
+          "virtual_bytes": 3030422,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 1802240,
+          "virtual_bytes": 1801972,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 39936,
+          "virtual_bytes": 72664,
+          "permissions": "RW"
+        },
+        {
+          "name": ".pdata",
+          "raw_bytes": 156160,
+          "virtual_bytes": 155940,
+          "permissions": "R"
+        },
+        {
+          "name": ".fptable",
+          "raw_bytes": 512,
+          "virtual_bytes": 256,
+          "permissions": "RW"
+        },
+        {
+          "name": ".tls",
+          "raw_bytes": 512,
+          "virtual_bytes": 9,
+          "permissions": "RW"
+        },
+        {
+          "name": "_RDATA",
+          "raw_bytes": 512,
+          "virtual_bytes": 500,
+          "permissions": "R"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 138752,
+          "virtual_bytes": 138584,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 28672,
+          "virtual_bytes": 28260,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 300,
+        "RESOURCE": 138584,
+        "EXCEPTION": 155940,
+        "SECURITY": 10680,
+        "BASERELOC": 28260,
+        "DEBUG": 28,
+        "TLS": 40,
+        "LOAD_CONFIG": 320,
+        "IAT": 3464
+      },
+      "ordinary_imports": {
+        "kernel32.dll": 177,
+        "advapi32.dll": 13,
+        "shell32.dll": 7,
+        "crypt32.dll": 16,
+        "user32.dll": 112,
+        "ws2_32.dll": 25,
+        "winmm.dll": 21,
+        "ole32.dll": 5,
+        "gdi32.dll": 23,
+        "version.dll": 3,
+        "imm32.dll": 9,
+        "oleaut32.dll": 1,
+        "setupapi.dll": 6,
+        "bcrypt.dll": 1
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {},
+      "selected_ordinary_imports": {
+        "service": [],
+        "process": [
+          "CreateProcessW",
+          "GetExitCodeProcess",
+          "OpenProcess",
+          "ShellExecuteW"
+        ],
+        "module": [
+          "FreeLibrary",
+          "FreeLibraryAndExitThread",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetProcAddress",
+          "LoadLibraryA",
+          "LoadLibraryExW",
+          "LoadLibraryW"
+        ],
+        "trust": [
+          "CertGetCertificateChain",
+          "CryptQueryObject"
+        ],
+        "tpm": [],
+        "network": [
+          "connect",
+          "getaddrinfo"
+        ]
+      },
+      "parsed_x64_runtime_function_rows": 12995,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/02_Game_Launchers_and_SDK/FortniteLauncher.exe",
+      "bytes": 8213432,
+      "sha256": "b45e6de26e12c00fe8f64316505993b49501b4bbe3ebd9c31a155dfdcc47fada",
+      "machine": "0x8664",
+      "subsystem": 2,
+      "coff_timestamp": 0,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 3714048,
+          "virtual_bytes": 3713553,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 3744256,
+          "virtual_bytes": 3743936,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 547328,
+          "virtual_bytes": 34459016,
+          "permissions": "RW"
+        },
+        {
+          "name": ".pdata",
+          "raw_bytes": 80384,
+          "virtual_bytes": 80268,
+          "permissions": "R"
+        },
+        {
+          "name": ".xdata",
+          "raw_bytes": 512,
+          "virtual_bytes": 180,
+          "permissions": "R"
+        },
+        {
+          "name": ".idata",
+          "raw_bytes": 1536,
+          "virtual_bytes": 1404,
+          "permissions": "RW"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 69632,
+          "virtual_bytes": 69252,
+          "permissions": "R"
+        },
+        {
+          "name": ".symtab",
+          "raw_bytes": 512,
+          "virtual_bytes": 4,
+          "permissions": "R"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 43008,
+          "virtual_bytes": 42656,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 1404,
+        "RESOURCE": 42656,
+        "EXCEPTION": 80268,
+        "SECURITY": 10680,
+        "BASERELOC": 69252,
+        "LOAD_CONFIG": 320,
+        "IAT": 392
+      },
+      "ordinary_imports": {
+        "kernel32.dll": 48
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {},
+      "selected_ordinary_imports": {
+        "service": [],
+        "process": [],
+        "module": [
+          "GetProcAddress",
+          "LoadLibraryExW"
+        ],
+        "trust": [],
+        "tpm": [],
+        "network": []
+      },
+      "parsed_x64_runtime_function_rows": 6689,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/03_Game_EasyAntiCheat_Folder/EasyAntiCheat_EOS_Setup.exe",
+      "bytes": 985896,
+      "sha256": "b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6",
+      "machine": "0x14c",
+      "subsystem": 3,
+      "coff_timestamp": 1773751225,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 666112,
+          "virtual_bytes": 666058,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 131072,
+          "virtual_bytes": 130774,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 7168,
+          "virtual_bytes": 14276,
+          "permissions": "RW"
+        },
+        {
+          "name": ".fptable",
+          "raw_bytes": 512,
+          "virtual_bytes": 128,
+          "permissions": "RW"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 139776,
+          "virtual_bytes": 139776,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 28160,
+          "virtual_bytes": 27964,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 200,
+        "RESOURCE": 139776,
+        "SECURITY": 12072,
+        "BASERELOC": 27964,
+        "DEBUG": 28,
+        "TLS": 24,
+        "LOAD_CONFIG": 64,
+        "IAT": 1016
+      },
+      "ordinary_imports": {
+        "ncrypt.dll": 4,
+        "version.dll": 3,
+        "kernel32.dll": 149,
+        "advapi32.dll": 39,
+        "shell32.dll": 4,
+        "ole32.dll": 1,
+        "tbs.dll": 5,
+        "crypt32.dll": 15,
+        "ws2_32.dll": 25
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {
+        "ControlService": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "CreateServiceW": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "DeleteService": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "OpenSCManagerW": {
+          "absolute_indirect_call_encodings": 5,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "OpenServiceW": {
+          "absolute_indirect_call_encodings": 3,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "QueryServiceStatus": {
+          "absolute_indirect_call_encodings": 2,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "RegisterServiceCtrlHandlerExW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "SetServiceStatus": {
+          "absolute_indirect_call_encodings": 4,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "StartServiceCtrlDispatcherW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "StartServiceW": {
+          "absolute_indirect_call_encodings": 1,
+          "import_jump_thunks": 0,
+          "relative_call_encodings_to_thunks": 0
+        },
+        "Tbsi_Context_Create": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsi_GetDeviceInfo": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsip_Cancel_Commands": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        },
+        "Tbsip_Context_Close": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 2
+        },
+        "Tbsip_Submit_Command": {
+          "absolute_indirect_call_encodings": 0,
+          "import_jump_thunks": 1,
+          "relative_call_encodings_to_thunks": 1
+        }
+      },
+      "selected_ordinary_imports": {
+        "service": [
+          "ControlService",
+          "CreateServiceW",
+          "DeleteService",
+          "OpenSCManagerW",
+          "OpenServiceW",
+          "QueryServiceStatus",
+          "RegisterServiceCtrlHandlerExW",
+          "SetServiceStatus",
+          "StartServiceCtrlDispatcherW",
+          "StartServiceW"
+        ],
+        "process": [
+          "GetExitCodeProcess",
+          "OpenProcess",
+          "OpenProcessToken",
+          "ShellExecuteExW"
+        ],
+        "module": [
+          "FreeLibrary",
+          "FreeLibraryAndExitThread",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetProcAddress",
+          "LoadLibraryA",
+          "LoadLibraryExW",
+          "LoadLibraryW"
+        ],
+        "trust": [
+          "CertGetCertificateChain",
+          "CryptQueryObject"
+        ],
+        "tpm": [
+          "Tbsi_Context_Create",
+          "Tbsi_GetDeviceInfo",
+          "Tbsip_Cancel_Commands",
+          "Tbsip_Context_Close",
+          "Tbsip_Submit_Command"
+        ],
+        "network": [
+          "connect",
+          "getaddrinfo"
+        ]
+      },
+      "parsed_x64_runtime_function_rows": 0,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/Unpacked_EAC/EasyAntiCheat_EOS.deobf.sys",
+      "bytes": 39930520,
+      "sha256": "e882a24dabd5f43ba36bb54b1ce42dadf17e0b02ebef6f34020c1839d683fb81",
+      "machine": "0x8664",
+      "subsystem": 1,
+      "coff_timestamp": 1794385516,
+      "dll_flag": false,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 2531328,
+          "virtual_bytes": 2531044,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 686592,
+          "virtual_bytes": 686372,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 8704,
+          "virtual_bytes": 331008,
+          "permissions": "RW"
+        },
+        {
+          "name": "",
+          "raw_bytes": 31744,
+          "virtual_bytes": 31716,
+          "permissions": "R"
+        },
+        {
+          "name": ".rsrc",
+          "raw_bytes": 1024,
+          "virtual_bytes": 816,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 13312,
+          "virtual_bytes": 12840,
+          "permissions": "R"
+        },
+        {
+          "name": "",
+          "raw_bytes": 31232,
+          "virtual_bytes": 31232,
+          "permissions": "RX"
+        },
+        {
+          "name": "",
+          "raw_bytes": 36537856,
+          "virtual_bytes": 36540416,
+          "permissions": "RX"
+        },
+        {
+          "name": ".pdata",
+          "raw_bytes": 66560,
+          "virtual_bytes": 69632,
+          "permissions": "R"
+        }
+      ],
+      "directory_bytes": {
+        "IMPORT": 40,
+        "RESOURCE": 816,
+        "EXCEPTION": 66540,
+        "SECURITY": 21144,
+        "BASERELOC": 12840,
+        "DEBUG": 56,
+        "LOAD_CONFIG": 320,
+        "IAT": 16
+      },
+      "ordinary_imports": {
+        "fltmgr.sys": 1
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {},
+      "selected_ordinary_imports": {
+        "service": [],
+        "process": [],
+        "module": [],
+        "trust": [],
+        "tpm": [],
+        "network": []
+      },
+      "parsed_x64_runtime_function_rows": 5545,
+      "tls_callbacks": 0,
+      "export_module_name": null,
+      "named_exports": 0,
+      "forwarded_exports": 0,
+      "selected_exports": []
+    },
+    {
+      "file": "samples/Unpacked_EAC/easyanticheat_x64.unpacked.dll",
+      "bytes": 32524216,
+      "sha256": "c88e0df5cbc8ce3031aac5d4e842d32a6300c7bad467152c06897c4c93110f50",
+      "machine": "0x8664",
+      "subsystem": 2,
+      "coff_timestamp": 1794388433,
+      "dll_flag": true,
+      "entry_section": ".text",
+      "sections": [
+        {
+          "name": ".text",
+          "raw_bytes": 942592,
+          "virtual_bytes": 942218,
+          "permissions": "RX"
+        },
+        {
+          "name": ".rdata",
+          "raw_bytes": 99840,
+          "virtual_bytes": 99692,
+          "permissions": "R"
+        },
+        {
+          "name": ".data",
+          "raw_bytes": 30727168,
+          "virtual_bytes": 31002736,
+          "permissions": "RW"
+        },
+        {
+          "name": ".pdata",
+          "raw_bytes": 9728,
+          "virtual_bytes": 9456,
+          "permissions": "R"
+        },
+        {
+          "name": "_RDATA",
+          "raw_bytes": 512,
+          "virtual_bytes": 500,
+          "permissions": "R"
+        },
+        {
+          "name": ".reloc",
+          "raw_bytes": 6144,
+          "virtual_bytes": 5808,
+          "permissions": "R"
+        },
+        {
+          "name": "",
+          "raw_bytes": 726528,
+          "virtual_bytes": 729088,
+          "permissions": "RX"
+        }
+      ],
+      "directory_bytes": {
+        "EXPORT": 106,
+        "IMPORT": 60,
+        "EXCEPTION": 8256,
+        "SECURITY": 10680,
+        "BASERELOC": 5808,
+        "DEBUG": 28,
+        "IAT": 264
+      },
+      "ordinary_imports": {
+        "kernel32.dll": 24,
+        "advapi32.dll": 7
+      },
+      "delay_imports": {},
+      "x86_import_reference_candidates": {},
+      "selected_ordinary_imports": {
+        "service": [
+          "ControlService",
+          "OpenSCManagerW",
+          "OpenServiceW",
+          "QueryServiceStatus",
+          "StartServiceW"
+        ],
+        "process": [
+          "GetExitCodeProcess",
+          "OpenProcess"
+        ],
+        "module": [
+          "GetModuleHandleW",
+          "LoadLibraryW"
+        ],
+        "trust": [],
+        "tpm": [],
+        "network": []
+      },
+      "parsed_x64_runtime_function_rows": 688,
+      "tls_callbacks": 0,
+      "export_module_name": "a.dll",
+      "named_exports": 5,
+      "forwarded_exports": 0,
+      "selected_exports": [
+        {
+          "name": "a",
+          "ordinal": 1,
+          "section": ".text",
+          "x64_runtime_function_start": false
+        },
+        {
+          "name": "b",
+          "ordinal": 2,
+          "section": ".text",
+          "x64_runtime_function_start": false
+        },
+        {
+          "name": "c",
+          "ordinal": 3,
+          "section": ".text",
+          "x64_runtime_function_start": false
+        },
+        {
+          "name": "d",
+          "ordinal": 4,
+          "section": ".text",
+          "x64_runtime_function_start": false
+        },
+        {
+          "name": "e",
+          "ordinal": 5,
+          "section": ".text",
+          "x64_runtime_function_start": false
+        }
+      ]
+    }
+  ]
+}

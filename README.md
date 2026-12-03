@@ -1,6 +1,19 @@
 # Easy Anti-Cheat EOS research reference
 
-This repository documents the Windows EAC-EOS components represented in a local Fortnite `prod-fn` capture. It ties component and build claims to binary metadata, title configuration, logs, derivative artifacts and first-party documentation.
+This repository documents the Windows EAC-EOS components in a local Fortnite `prod-fn` capture. The [numbered research chapters](docs/chapters/README.md) follow the original sequence and lead from each claim to the inspected sample, decoded instructions, captured log or public integration contract.
+
+| Chapter | Findings |
+| --- | --- |
+| [00 — Inventory](docs/chapters/00_Sample_Inventory_and_Lineage.md) | Ten PE images and four archive members checked directly |
+| [01 — Boot and service](docs/chapters/01_Boot_Service_and_Windows_Boundaries.md) | Timestamped launch, three launcher images and repeatable SCM call references |
+| [02 — Driver image](docs/chapters/02_Driver_Image_and_Derivative.md) | Section layout, original-to-derived byte comparison, checksum and unwind table |
+| [03 — Kernel integration](docs/chapters/03_Kernel_Integration.md) | Disassembled entry wrapper, parsed Filter Manager dependency and Windows boundaries |
+| [04 — Hardware and attestation](docs/chapters/04_Hardware_Platform_and_Attestation.md) | TPM call thunks in the x86 binaries and documented tournament requirements |
+| [05 — Runtime DLL](docs/chapters/05_User_Mode_Runtime.md) | Static traces for Windows service state, file mapping, event handling, cleanup and diagnostics |
+| [05a — EOS SDK DLL](docs/chapters/05a_EOS_SDK_DLL.md) | 57 anti-cheat-related export targets and eight disassembled public wrappers |
+| [06 — Diagnostics and integrity](docs/chapters/06_Diagnostics_Integrity_and_Confidence.md) | Cross-artifact case studies and the evidence available for the historical mechanism categories |
+
+The supplied [measurement output](docs/chapters/pe-measurements.json) records PE sections, directories, import and export data, and selected x86 code-reference counts. [Chapter 00](docs/chapters/00_Sample_Inventory_and_Lineage.md#3-reproduce-the-measurements) describes how to rerun the tool on the same local samples.
 
 | Start here | What it answers |
 | --- | --- |
@@ -12,8 +25,6 @@ This repository documents the Windows EAC-EOS components represented in a local 
 | [Glossary](GLOSSARY.md) | How terminology is used in this reference |
 | [Research limitations](RESEARCH_LIMITATIONS.md) | Where earlier claims were narrowed and questions remain open |
 | [Changelog](CHANGELOG.md) · [Research progress](RESEARCH_PROGRESS.md) | What changed and what a later review can build on |
-
-The dated launch on 2026-11-18 records title settings, a CDN response, EAC loader success and game exit. The cached payload matches its sidecar SHA-1. The locally measured SDK exports 55 anti-cheat-prefixed names and two platform accessors. Public Fortnite policy and Windows platform material carry separate scope from the local capture.
 
 Many thanks to Gemini 4 Hydrogen!
 

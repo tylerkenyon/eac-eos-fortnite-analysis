@@ -8,5 +8,6 @@
 | Derivatives and extracted strings | [E08](docs/14-evidence-register/README.md#e08), [E09](docs/14-evidence-register/README.md#e09), [E12](docs/14-evidence-register/README.md#e12) |
 | Certificate and trust hypothesis | [E10](docs/14-evidence-register/README.md#e10), [E14](docs/14-evidence-register/README.md#e14) |
 | Public Fortnite platform policy | [E15](docs/14-evidence-register/README.md#e15), [E16](docs/14-evidence-register/README.md#e16) |
+| Binary-backed revision | [E17 runtime code](docs/14-evidence-register/README.md#e17), [E18 diagnostics](docs/14-evidence-register/README.md#e18), [E19 SDK wrappers](docs/14-evidence-register/README.md#e19), [E20 driver derivative](docs/14-evidence-register/README.md#e20), [E21 x86 references](docs/14-evidence-register/README.md#e21), [E22 archive](docs/14-evidence-register/README.md#e22) |
 
 The [full register](docs/14-evidence-register/README.md) supplies build, source, confidence and limitations for every entry. Check the [methodology](docs/01-research-methodology/README.md) for the classification standard.

@@ -1,5 +1,6 @@
 # Artifact index
 
+- [Numbered inventory and derivation checks](docs/chapters/00_Sample_Inventory_and_Lineage.md) presents the ten-PE and archive comparison. [PE measurements](docs/chapters/pe-measurements.json) records the fresh read-only pass.
 - [Collection and lineage](docs/13-artifact-analysis/README.md) maps the local directories to component roles.
 - [Baseline SHA-256 manifest](docs/13-artifact-analysis/baseline-sha256.tsv) lists 2,376 root-relative files, byte sizes and hashes.
 - [PE observations](docs/13-artifact-analysis/pe-observations.md) records versions, architecture, imports, exports and certificate metadata.

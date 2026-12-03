@@ -1,5 +1,7 @@
 # Component index
 
+The [numbered PE and code analysis chapters](docs/chapters/README.md) provide the deeper local image analysis. Use this index to find the component summaries and build identities.
+
 | Artifact or role | Local identity | Reference |
 | --- | --- | --- |
 | Native Windows driver | AMD64, 3.2.0.0 fixed file version | [Kernel driver](docs/03-kernel-components/README.md) |

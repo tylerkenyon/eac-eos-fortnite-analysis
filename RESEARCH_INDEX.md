@@ -1,5 +1,7 @@
 # Research index
 
+Start with the [numbered binary research chapters](docs/chapters/README.md) for the fresh DLL and driver analysis. The topic reference below covers related platform details, evidence records and historical material.
+
 | Section | Entry point |
 | --- | --- |
 | Overview | [Scope and reading routes](docs/00-overview/README.md) |
