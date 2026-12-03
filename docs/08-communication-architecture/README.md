@@ -1,5 +1,7 @@
 # Communication architecture
 
+[Chapter 05b](../chapters/05b_Communication_Flows.md) traces the runtime's local object coordination and all 15 public SDK message wrappers alongside the dated distribution log.
+
 Three kinds of communication have different evidence. The launcher log records an HTTPS contact with a module distribution endpoint and an HTTP success response. The public EOS SDK API describes a game-managed exchange of opaque messages within a protected session. The local service/driver privilege boundary is inferred from binary identity and Windows roles. Its operational IPC details remain unresolved for this capture. [E02](../14-evidence-register/README.md#e02), [E11](../14-evidence-register/README.md#e11), [E13](../14-evidence-register/README.md#e13).
 
 ```mermaid

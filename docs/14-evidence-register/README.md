@@ -26,6 +26,11 @@ The register covers claims made in the current reference. IDs remain stable as e
 | [E20](#e20) | Driver derivative mutation and checksum | Verified |
 | [E21](#e21) | x86 service and TPM import references | Verified |
 | [E22](#e22) | Archive member identity | Verified |
+| [E23](#e23) | Driver cookie helper and body handoff | Verified |
+| [E24](#e24) | Local object coordination and public SDK message entry | Verified |
+| [E25](#e25) | Launcher and setup format attribution | Corroborated |
+| [E26](#e26) | Security-related diagnostic code references | Verified |
+| [E27](#e27) | Permanent-ban diagnostic and sanction boundary | Verified |
 
 ## E01
 
@@ -290,3 +295,58 @@ The register covers claims made in the current reference. IDs remain stable as e
 - **Source and corroboration** — [Archive comparison](../chapters/00_Sample_Inventory_and_Lineage.md), [baseline manifest](../13-artifact-analysis/baseline-sha256.tsv).
 - **Limits** — The copies share analysis provenance and establish byte identity.
 - **Related documentation** — [Artifact analysis](../13-artifact-analysis/README.md).
+
+## E23
+
+**Driver cookie helper and body handoff**
+
+- **Category** — Driver startup and ABI.
+- **Component and build** — Original driver 3.2.0.0.
+- **Confidence** — Verified.
+- **Claim** — The first entry call references the PE load-config security cookie. The second reaches a jump-only handoff into the large unnamed executable section. Four bounded startup windows match the derivative across 128 bytes.
+- **Sources and related documentation** — [Driver startup](../chapters/03a_Driver_Startup_Flow.md), original PE, unwind and load-config directories.
+- **Limits** — This proves native startup structure. The captured session does not identify the downstream return status or the active callback set.
+
+## E24
+
+**Local object coordination and public SDK message entry**
+
+- **Category** — Static communication boundaries.
+- **Component and build** — Derived runtime and EOS SDK 1.20.4310.0.
+- **Confidence** — Verified.
+- **Claim** — The runtime has guarded mapping, signal, wait and release fragments. Fifteen SDK message wrappers each include argument rejection and one accepted-path indirect dispatch.
+- **Sources and related documentation** — [Communication flows](../chapters/05b_Communication_Flows.md), parsed imports and decoded x64 code.
+- **Limits** — The local peer, device relationship, complete private message contract and actual game calls are unresolved.
+
+## E25
+
+**Launcher and setup format attribution**
+
+- **Category** — Code references and recorded diagnostics.
+- **Component and build** — Protected launcher 2.0.0.0, three service/setup builds and retained logs.
+- **Confidence** — Corroborated.
+- **Claim** — Exact formats in the sampled executables are referenced from decoded code and match the logged messages. Two setup directory errors occur in operations that subsequently report success.
+- **Sources and related documentation** — [Logging analysis](../chapters/06a_Logging_and_Reporting.md), [launcher log](../../samples/04_Cached_Runtime_Module_prod-fn/anticheatlauncher.log), [setup log](../../samples/01_Service_and_Driver/service.log).
+- **Limits** — There is no loaded binary digest in either log. Record domains and log severity do not establish enforcement.
+
+## E26
+
+**Security-related diagnostic code references**
+
+- **Category** — Runtime diagnostic output surfaces.
+- **Component and build** — Derived runtime SHA-256 prefix `c88e0df5cbc8ce30`.
+- **Confidence** — Verified.
+- **Claim** — Decoded code references keys corresponding to generic violation, forbidden tool, missing platform requirement and certificate validation messages. English strings render the diagnostic classes.
+- **Sources and related documentation** — [Detection diagnostics](../chapters/06b_Detection_Enforcement_and_Bans.md#1-detection-related-diagnostics-proven-by-code-reference) and [English localisation](../../samples/03_Game_EasyAntiCheat_Folder/Localization/en_us.cfg).
+- **Limits** — Key use does not attribute the triggering predicate, registration or a dated event to a particular component.
+
+## E27
+
+**Permanent-ban diagnostic and sanction boundary**
+
+- **Category** — SDK code and exported account operations.
+- **Component and build** — EOS SDK 1.20.4310.0.
+- **Confidence** — Verified.
+- **Claim** — One exact permanent-ban literal has two decoded references in separate x64 function ranges. Action notifications, behavior-report submission and sanction operations are distinct at the SDK export boundary.
+- **Sources and related documentation** — [SDK enforcement analysis](../chapters/06b_Detection_Enforcement_and_Bans.md), SDK export table and decoded code.
+- **Limits** — The capture contains no observed account sanction or decision record. The references do not identify a policy engine or link a detection to a ban.

@@ -1,5 +1,7 @@
 # 06 — Diagnostics, integrity boundaries and case studies
 
+Continue to [06a — Logging and reporting](06a_Logging_and_Reporting.md) for decoded record-format references and [06b — Detection, enforcement and bans](06b_Detection_Enforcement_and_Bans.md) for diagnostic branches, action interfaces and the SDK ban-message path.
+
 This chapter follows the shape of the historical detection catalogue while giving each research question an evidence chain. The corpus supports direct case studies in launch reporting, title trust material, session APIs and platform diagnostics. It supports progressively weaker claims about individual private enforcement decisions.
 
 ## 1. Reconstruct a diagnostic from three artifacts

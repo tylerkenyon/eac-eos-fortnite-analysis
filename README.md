@@ -8,10 +8,14 @@ This repository documents the Windows EAC-EOS components in a local Fortnite `pr
 | [01 — Boot and service](docs/chapters/01_Boot_Service_and_Windows_Boundaries.md) | Timestamped launch, three launcher images and repeatable SCM call references |
 | [02 — Driver image](docs/chapters/02_Driver_Image_and_Derivative.md) | Section layout, original-to-derived byte comparison, checksum and unwind table |
 | [03 — Kernel integration](docs/chapters/03_Kernel_Integration.md) | Disassembled entry wrapper, parsed Filter Manager dependency and Windows boundaries |
+| [03a — Driver startup flow](docs/chapters/03a_Driver_Startup_Flow.md) | Security-cookie helper, handoff into the driver body and return-status propagation |
 | [04 — Hardware and attestation](docs/chapters/04_Hardware_Platform_and_Attestation.md) | TPM call thunks in the x86 binaries and documented tournament requirements |
 | [05 — Runtime DLL](docs/chapters/05_User_Mode_Runtime.md) | Static traces for Windows service state, file mapping, event handling, cleanup and diagnostics |
 | [05a — EOS SDK DLL](docs/chapters/05a_EOS_SDK_DLL.md) | 57 anti-cheat-related export targets and eight disassembled public wrappers |
+| [05b — Communication flows](docs/chapters/05b_Communication_Flows.md) | Recorded CDN transfer, local mapped-view and event lifetime, 15 SDK message wrappers |
 | [06 — Diagnostics and integrity](docs/chapters/06_Diagnostics_Integrity_and_Confidence.md) | Cross-artifact case studies and the evidence available for the historical mechanism categories |
+| [06a — Logging and reporting](docs/chapters/06a_Logging_and_Reporting.md) | Launcher and setup format call sites, actual records and SDK reporting interfaces |
+| [06b — Detection and enforcement](docs/chapters/06b_Detection_Enforcement_and_Bans.md) | Runtime diagnostic code references, session actions, sanction exports and SDK ban-message references |
 
 The supplied [measurement output](docs/chapters/pe-measurements.json) records PE sections, directories, import and export data, and selected x86 code-reference counts. [Chapter 00](docs/chapters/00_Sample_Inventory_and_Lineage.md#3-reproduce-the-measurements) describes how to rerun the tool on the same local samples.
 

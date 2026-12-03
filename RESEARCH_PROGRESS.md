@@ -31,3 +31,11 @@
 - Cross-checked all ten measured PE digests with the baseline, repeated the SDK export and x86 import-reference checks, and verified the original and derivative driver checksums and byte difference. Streamed and hashed all four archive members against the local extracted copies.
 - The saved PE dataset exactly reproduced from the new read-only tool. All 29 Mermaid diagrams parsed, and 520 local links and anchors resolved across 64 Markdown pages.
 - The evidence confirms static structure and selected code paths. The recorded game session still lacks an attributable loaded-module digest, a full runtime trace, and private policy or verifier records.
+
+### Driver, communication and enforcement follow-up
+
+- Traced the original driver's immediate callees to the loader security-cookie helper and the first inter-section handoff. Compared 128 bytes across four original and derived startup windows.
+- Decoded fifteen public SDK message wrappers and traced local Windows object acquisition, use and cleanup. The CDN timeline remains attributable to the launcher log.
+- Matched launcher and setup record formats to decoded code. Confirmed two setup errors followed by the same processes reporting successful completion of their overall operations.
+- Verified runtime references for four security-related diagnostic classes and two SDK code references to the permanent-ban message. The retained logs contain no matching enforcement occurrence or account-sanction record.
+- Added four chapters, fourteen flowcharts and five register entries. All 43 chapter diagrams parsed, 595 relative links and anchors resolved, and the SDK export, instruction-reference and log-count checks passed.

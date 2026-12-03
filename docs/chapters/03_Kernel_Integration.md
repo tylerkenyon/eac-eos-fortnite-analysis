@@ -1,5 +1,7 @@
 # 03 — Windows kernel integration and evidence for enforcement
 
+[Chapter 03a](03a_Driver_Startup_Flow.md) extends the entry analysis through both immediate callees. It identifies the first as a security-cookie helper and verifies the second transfer into an unnamed executable section.
+
 The Fortnite capture contains an AMD64 native driver at fixed file version `3.2.0.0` and a separate x86 service at `1.5.9.0`. The original driver contains a conventional-looking entry wrapper and one loader-visible Filter Manager import. The service imports Windows service-control functions. Together these observations identify distinct user-mode and kernel-mode roles. The local logs do not connect the two sampled binary identities to a driver load in the same game session.
 
 ## 1. Driver initialization in the original executable
@@ -10,7 +12,7 @@ The wrapper entry lies inside one exception-directory range. Neither direct call
 
 | Direct observation | Interpretation and limit |
 | --- | --- |
-| Two direct local calls with targets in `.text` | Verified structure of the immediate wrapper. The roles of the callees remain unassigned. |
+| Two direct local calls with targets in `.text` | Verified structure of the immediate wrapper. The [startup trace](03a_Driver_Startup_Flow.md) identifies the first callee and follows the second into the driver body. |
 | Initial argument values are restored before the second call | Verified register movement. Identification as a driver-object pointer and registry-path pointer follows the documented Windows entry ABI. |
 | Second return register reaches the wrapper's return | Verified in the bounded slice. Whether the code eventually sets a success status or any particular error is unresolved. |
 | 44 bytes also match the derivative | Verified byte identity for this slice only. Source-image analysis takes precedence beyond that bound. |

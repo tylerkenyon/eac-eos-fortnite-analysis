@@ -1,5 +1,7 @@
 # Security mechanisms index
 
+For sample-derived details, see [driver startup](docs/chapters/03a_Driver_Startup_Flow.md), [communication flows](docs/chapters/05b_Communication_Flows.md), [logging](docs/chapters/06a_Logging_and_Reporting.md), and [diagnostics and enforcement](docs/chapters/06b_Detection_Enforcement_and_Bans.md).
+
 | Chapter | Evidence scope |
 | --- | --- |
 | [Runtime distribution and cache identity](docs/06-security-mechanisms/runtime-integrity/README.md) | Local payload, sidecar and reported download |
