@@ -1,0 +1,12 @@
+# Evidence index
+
+| Topic | Records |
+| --- | --- |
+| Configuration, launch and distribution | [E01](docs/14-evidence-register/README.md#e01), [E02](docs/14-evidence-register/README.md#e02), [E03](docs/14-evidence-register/README.md#e03) |
+| Setup and local component identity | [E04](docs/14-evidence-register/README.md#e04), [E05](docs/14-evidence-register/README.md#e05), [E06](docs/14-evidence-register/README.md#e06), [E13](docs/14-evidence-register/README.md#e13) |
+| Public SDK and communication | [E07](docs/14-evidence-register/README.md#e07), [E11](docs/14-evidence-register/README.md#e11) |
+| Derivatives and extracted strings | [E08](docs/14-evidence-register/README.md#e08), [E09](docs/14-evidence-register/README.md#e09), [E12](docs/14-evidence-register/README.md#e12) |
+| Certificate and trust hypothesis | [E10](docs/14-evidence-register/README.md#e10), [E14](docs/14-evidence-register/README.md#e14) |
+| Public Fortnite platform policy | [E15](docs/14-evidence-register/README.md#e15), [E16](docs/14-evidence-register/README.md#e16) |
+
+The [full register](docs/14-evidence-register/README.md) supplies build, source, confidence and limitations for every entry. Check the [methodology](docs/01-research-methodology/README.md) for the classification standard.

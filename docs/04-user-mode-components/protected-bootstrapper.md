@@ -1,0 +1,13 @@
+# Protected-launch bootstrapper
+
+The Fortnite-distributed [protected-launch executable](../../samples/02_Game_Launchers_and_SDK/FortniteClient-Win64-Shipping_EAC_EOS.exe) is an AMD64 GUI PE with fixed file version `2.0.0.0`, product-version string `2.0.0`, resource description `Easy Anti-Cheat Bootstrapper (EOS)`, and CodeView basename `start_protected_game.pdb`. Epic's public integration guide describes a bootstrapper that prepares anti-cheat client protection and starts the game. The separately named [FortniteBootstrapper.ini](../../samples/02_Game_Launchers_and_SDK/FortniteBootstrapper.ini) names `FortniteLauncher.exe`; it describes a different launcher role. [Epic Anti-Cheat Interfaces](https://dev.epicgames.com/docs/epic-online-services/trust-and-safety/anti-cheat-interfaces/anti-cheat-interfaces) · [Fortnite integration](../11-fortnite-integration/README.md)
+
+## Configuration and dependencies
+
+The [active settings](../../samples/03_Game_EasyAntiCheat_Folder/Settings.json) and [default settings](../../samples/03_Game_EasyAntiCheat_Folder/DefaultSettings.json) both identify Fortnite, the target executable, and the same deployment coordinates. Both encode the displayed boolean-like settings as JSON strings. The launcher log explicitly identifies the active settings file it loaded. This gives **Corroborated** evidence for the title configuration used by that recorded launch. Fallback selection and the behaviour of individual switches beyond the log are **Unknown**.
+
+The protected PE imports Windows libraries for user interface, shell, networking, cryptography and device setup. These are binary dependencies. The [launcher log](../../samples/04_Cached_Runtime_Module_prod-fn/anticheatlauncher.log) independently supports configured settings, resource and localization selection, module retrieval and launch outcomes for one run. It contains no SDK session callback trace. [Communication architecture](../08-communication-architecture/README.md) · [EOS SDK](../05-eos-sdk/README.md)
+
+## Recorded lifecycle
+
+The 2026-11-18 UTC log identifies the AMD64 loader as version `2.0.0`, which **corroborates** the local wrapper's 2.0.0 release identity. It reports loader initialization, an HTTP 200 response, an in-game load-success message, game window visibility, waiting for game-process exit, and termination with status 0. The result value accompanying load success belongs to the launcher's own logging context. The HTTP status and final process status belong to different layers. The log includes no on-disk wrapper hash and cannot independently authenticate the sampled executable. [Launcher log](../../samples/04_Cached_Runtime_Module_prod-fn/anticheatlauncher.log) · [Component lifecycle](../10-component-lifecycle/README.md)
